@@ -28,10 +28,11 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch", help="download HURDAT2/ERSSTv5/RONI and build data/processed")
     f.add_argument("--force", action="store_true", help="re-download even if cached")
-    for name in ("report", "figure", "oos", "indices", "deck", "all"):
+    for name in ("report", "figure", "oos", "indices", "robustness", "deck", "all"):
         s = sub.add_parser(name)
         s.add_argument("--source", choices=["rebuilt", "hadisst", "cobe", "legacy"], default="rebuilt")
         s.add_argument("--nboot", type=int, default=2000)
+    sub.add_parser("datasets", help="ranges across SST datasets, from the per-dataset outputs")
     fo = sub.add_parser("forced", help="forced/internal split of RSST using CMIP6 single-forcing runs")
     fo.add_argument("--model", default="CanESM5")
     fo.add_argument("--source", choices=["rebuilt"], default="rebuilt")
@@ -59,10 +60,24 @@ def main(argv=None):
         print(txt)
     if a.cmd in ("indices", "all"):
         from .indices import format_table, grid
-        txt = format_table(grid(a.source, nb=a.nboot), a.source)
+        from .indices import to_dict
+        g = grid(a.source, nb=a.nboot)
+        txt = format_table(g, a.source)
         OUTPUTS.mkdir(exist_ok=True)
         (OUTPUTS / f"atlantic_index_variants_{a.source}.md").write_text(txt + "\n")
+        _write_json(to_dict(g), OUTPUTS / f"atlantic_index_variants_{a.source}.json")
         print(txt)
+    if a.cmd in ("robustness", "all"):
+        from .robustness import format_table, run
+        res = run(a.source)
+        txt = format_table(res, a.source)
+        OUTPUTS.mkdir(exist_ok=True)
+        (OUTPUTS / f"robustness_{a.source}.md").write_text(txt + "\n")
+        _write_json(res, OUTPUTS / f"robustness_{a.source}.json")
+        print(txt)
+    if a.cmd == "datasets":
+        from .datasets import summarize
+        _write_json(summarize(OUTPUTS), OUTPUTS / "datasets_summary.json")
     if a.cmd == "forced":
         from . import cmip6, forced
         from .data import load

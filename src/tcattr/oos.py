@@ -18,6 +18,10 @@ def run(source="rebuilt", nb=2000, metrics=("ACE", "HU", "MH", "TS"), refs=("tro
             res[(ref, "late->early", k)] = m.out_of_sample(late, early, k, nb=nb)
     for r in res.values():
         r["ratio"] = r["predicted"] / r["observed"]  # share of the observed trend predicted
+        # Per decade, as reported, since citing a value can't scale it
+        for k in ("trend", "predicted", "observed", "in_sample", "predicted_ci", "observed_ci"):
+            if k in r:  # Without a bootstrap there are no ranges
+                r[f"{k}_dec"] = 10 * np.asarray(r[k])
     return res
 
 

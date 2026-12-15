@@ -136,6 +136,40 @@ pipeline:
       outputs:
         - path: outputs/atlantic_index_variants_{source}.md
           storage: git
+        - path: outputs/atlantic_index_variants_{source}.json
+          storage: git
+    robustness:
+      kind: shell-command
+      environment: main
+      command: tcattr robustness --source rebuilt
+      description: >-
+        Alternatives to the baseline choices: ways of removing the trend, and
+        ending the record in 2020.
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/robustness.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/robustness_rebuilt.md
+          storage: git
+        - path: outputs/robustness_rebuilt.json
+          storage: git
+    datasets:
+      kind: shell-command
+      environment: main
+      command: tcattr datasets
+      description: Ranges across the three SST datasets.
+      inputs:
+        - from_stage_outputs: report
+        - from_stage_outputs: oos
+        - from_stage_outputs: indices
+        - src/tcattr/datasets.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/datasets_summary.json
+          storage: git
     figure:
       kind: shell-command
       environment: main
@@ -152,18 +186,6 @@ pipeline:
       outputs:
         - path: outputs/fig_attribution_rebuilt.png
           storage: git
-    paper-figure:
-      kind: shell-command
-      environment: _system
-      command: >-
-        cp outputs/fig_attribution_rebuilt.png
-        paper/figures/fig1_attribution.png
-      description: Copy the main figure into the paper's folder.
-      inputs:
-        - outputs/fig_attribution_rebuilt.png
-      outputs:
-        - path: paper/figures/fig1_attribution.png
-          storage: git
     paper:
       kind: latex
       environment: tex
@@ -174,7 +196,6 @@ pipeline:
         - paper/references.bib
         - paper/agujournal2019.cls
         - paper/trackchanges.sty
-        - paper/figures/fig1_attribution.png
     deck:
       kind: shell-command
       environment: main
@@ -237,7 +258,7 @@ questions:
           atl_lo: decomp_boot.trop_5.share.0.0
           atl_hi: decomp_boot.trop_5.share.1.0
       - kind: figure
-        path: paper/figures/fig1_attribution.png
+        path: outputs/fig_attribution_rebuilt.png
         explanation: Panel b, left group.
       - kind: publication
         path: paper/grl_paper.pdf
@@ -250,6 +271,14 @@ questions:
     approach: >-
       Same regression; the Pacific total is the direct RN34 contribution
       plus the part of the RSST trend that covaries with RN34.
+    rationale: >-
+      Both indices are referenced to the tropical mean, so El Niño lowers
+      RSST and the two covary (detrended correlation {corr:.2f}). Crediting
+      that covariance to the Pacific is plausible on interannual time scales
+      but untested for trends. Crediting it to the Atlantic instead leaves a
+      direct Pacific share of {pac_direct:.0%}, which the paper also
+      reports. The Pacific total doesn't depend on the Atlantic index: it is
+      {pac_lo_idx:.0%} to {pac_hi_idx:.0%} across all eight.
     answer: >-
       About {pac:.0%} with ERSSTv5 (5-95%: {pac_lo:.0%} to {pac_hi:.0%}),
       positive in {p_pos:.0%} of bootstrap resamples; {pac_had:.0%} with
@@ -262,6 +291,13 @@ questions:
           pac_lo: decomp_boot.trop_5.share.0.1
           pac_hi: decomp_boot.trop_5.share.1.1
           p_pos: decomp_boot.trop_5.p_pac_pos
+          corr: corr_detrended
+          pac_direct: decomposition_share.trop.pac_direct
+      - kind: result
+        path: outputs/atlantic_index_variants_rebuilt.json
+        values:
+          pac_lo_idx: range.all.ace_pac_total.0
+          pac_hi_idx: range.all.ace_pac_total.1
       - kind: value
         path: outputs/key_results_hadisst.json
         key: decomposition_share.trop.pac_total
@@ -271,7 +307,7 @@ questions:
         key: decomposition_share.trop.pac_total
         name: pac_cobe
       - kind: figure
-        path: paper/figures/fig1_attribution.png
+        path: outputs/fig_attribution_rebuilt.png
         explanation: Panel b, "Pacific (total)" bars.
       - kind: publication
         path: paper/grl_paper.pdf
@@ -306,9 +342,75 @@ questions:
     question: >-
       Are the predictors detrended before the regression, so the trends
       aren't counted twice?
+    approach: >-
+      Fit a linear time term alongside the raw predictors, so the
+      sensitivities come from year-to-year covariability.
+    rationale: >-
+      Detrending the predictors explicitly gives the same sensitivity
+      ({detr:.2f} vs. {base:.2f} per K). Removing more low-frequency
+      variability makes it larger, not smaller: {hp:.2f} with a high-pass
+      filter, {fd:.2f} with first differences, and {ols:.2f} with OLS on
+      detrended ln(ACE). Not removing the trend at all gives {none:.2f}. So
+      the coincident trends aren't what makes the Atlantic sensitivity
+      large.
+    answer: >-
+      Effectively yes. With the time term, the RSST sensitivity is
+      {base:.2f} per K and the shares are {atl:.0%} (RSST) and {pac:.0%}
+      (RN34); the trends contribute little to the fitted sensitivities.
     notes: >-
-      Asked by the collaborator in the 2026-10-07 session. The agent's
-      answer (effectively yes: the linear time term is equivalent to
-      detrending, and seven detrending methods give the same conclusions)
-      is a one-off check recorded only in docs/notes.md, section 5. No
-      pipeline stage produces it, so it can't be cited as evidence yet.
+      Asked by the collaborator in the 2026-10-07 session, and first
+      answered with a one-off check in docs/notes.md, section 5, which the
+      robustness stage now reproduces.
+    evidence:
+      - kind: result
+        path: outputs/robustness_rebuilt.json
+        values:
+          base: trop.detrending.time_term.beta.0
+          detr: trop.detrending.detrended_time_term.beta.0
+          hp: trop.detrending.highpass_ols.beta.0
+          fd: trop.detrending.first_difference_ols.beta.0
+          ols: trop.detrending.ols_detrended_log.beta.0
+          none: trop.detrending.none.beta.0
+          atl: trop.detrending.time_term.share.0
+          pac: trop.detrending.time_term.share.1
+      - kind: publication
+        path: paper/grl_paper.pdf
+        section: "3.1"
+        label: sec:insample
+  - name: atlantic-index
+    question: >-
+      Which index of relative Atlantic SST should the attribution use?
+    approach: >-
+      MDR (10-20N) minus the tropical mean (20S-20N), with MDR minus the
+      South Atlantic 0-60S alongside it.
+    rationale: >-
+      Of the eight combinations of Atlantic region and reference tried,
+      only MDR-based indices have a sensitivity that holds out of sample:
+      whole-North-Atlantic indices predict just {natl_lo:.0%} to
+      {natl_hi:.0%} of the post-1980 trend from 1950-1979. MDR minus the
+      tropical mean is the conventional relative SST index and predicts
+      {base_fwd:.0%}. MDR minus the South Atlantic 0-60S is the most stable
+      ({satl60_fwd:.0%} forward, {satl60_rev:.0%} reverse) and nearly
+      uncorrelated with RN34 ({satl60_corr:.2f}).
+    answer: >-
+      MDR minus the tropical mean, with MDR minus the South Atlantic 0-60S
+      as a check. The Atlantic share net of the Pacific is {atl:.0%} and
+      {atl_satl60:.0%} with them, and {atl_lo:.0%} to {atl_hi:.0%} across
+      all eight indices.
+    evidence:
+      - kind: result
+        path: outputs/atlantic_index_variants_rebuilt.json
+        values:
+          natl_lo: range.natl.oos_fwd.0
+          natl_hi: range.natl.oos_fwd.1
+          base_fwd: indices.mdr_trop.oos_fwd
+          satl60_fwd: indices.mdr_satl60.oos_fwd
+          satl60_rev: indices.mdr_satl60.oos_rev
+          satl60_corr: indices.mdr_satl60.corr_detr
+          atl: indices.mdr_trop.ace_atl_indep
+          atl_satl60: indices.mdr_satl60.ace_atl_indep
+          atl_lo: range.all.ace_atl_indep.0
+          atl_hi: range.all.ace_atl_indep.1
+      - kind: publication
+        path: paper/grl_paper.pdf
+        section: "3.2"

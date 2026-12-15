@@ -140,12 +140,74 @@ stages:
       - outputs/atlantic_index_variants_${item.source}.md:
           cache: false
           persist: false
+      - outputs/atlantic_index_variants_${item.source}.json:
+          cache: false
+          persist: false
     matrix:
       source:
         - rebuilt
         - hadisst
         - cobe
     desc: Automatically generated from the 'indices' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  robustness:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      robustness --source rebuilt"
+    deps:
+      - src/tcattr/robustness.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/robustness_rebuilt.md:
+          cache: false
+          persist: false
+      - outputs/robustness_rebuilt.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'robustness' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  datasets:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      datasets"
+    deps:
+      - src/tcattr/datasets.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - outputs/key_results_rebuilt.md
+      - outputs/key_results_hadisst.md
+      - outputs/key_results_cobe.md
+      - outputs/key_results_rebuilt.json
+      - outputs/key_results_hadisst.json
+      - outputs/key_results_cobe.json
+      - outputs/out_of_sample_rebuilt.md
+      - outputs/out_of_sample_hadisst.md
+      - outputs/out_of_sample_cobe.md
+      - outputs/out_of_sample_rebuilt.json
+      - outputs/out_of_sample_hadisst.json
+      - outputs/out_of_sample_cobe.json
+      - outputs/atlantic_index_variants_rebuilt.md
+      - outputs/atlantic_index_variants_hadisst.md
+      - outputs/atlantic_index_variants_cobe.md
+      - outputs/atlantic_index_variants_rebuilt.json
+      - outputs/atlantic_index_variants_hadisst.json
+      - outputs/atlantic_index_variants_cobe.json
+    outs:
+      - outputs/datasets_summary.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'datasets' stage in calkit.yaml.
       Changes made here will be overwritten.
   figure:
     cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
@@ -170,17 +232,6 @@ stages:
           persist: false
     desc: Automatically generated from the 'figure' stage in calkit.yaml.
       Changes made here will be overwritten.
-  paper-figure:
-    cmd: bash --noprofile --norc -c "cp outputs/fig_attribution_rebuilt.png
-      paper/figures/fig1_attribution.png"
-    deps:
-      - outputs/fig_attribution_rebuilt.png
-    outs:
-      - paper/figures/fig1_attribution.png:
-          cache: false
-          persist: false
-    desc: Automatically generated from the 'paper-figure' stage in calkit.yaml.
-      Changes made here will be overwritten.
   paper:
     cmd: calkit latex build -e tex --no-check paper/grl_paper.tex
     deps:
@@ -188,8 +239,21 @@ stages:
       - paper/references.bib
       - paper/agujournal2019.cls
       - paper/trackchanges.sty
-      - paper/figures/fig1_attribution.png
       - .calkit/env-locks/tex.json
+      - outputs/key_results_rebuilt.json
+      - outputs/out_of_sample_rebuilt.json
+      - outputs/atlantic_index_variants_rebuilt.json
+      - outputs/datasets_summary.json
+      - outputs/fig_attribution_rebuilt.png
+      - outputs/robustness_rebuilt.json
+      - outputs/key_results_hadisst.json
+      - outputs/key_results_cobe.json
+      - outputs/atlantic_index_variants_hadisst.json
+      - outputs/atlantic_index_variants_cobe.json
+      - outputs/out_of_sample_cobe.json
+      - outputs/out_of_sample_hadisst.json
+      - paper/calkit.sty
+      - paper/_calkit/values.tex
     outs:
       - paper/grl_paper.pdf:
           cache: false

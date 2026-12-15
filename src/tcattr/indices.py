@@ -55,6 +55,28 @@ def grid(source="rebuilt", nb=1000, y0=1980):
     return pd.DataFrame(rows)
 
 
+RANGE_FIELDS = ("b_rsst", "corr_detr", "ace_rn34", "ace_pac_total", "ace_atl_indep", "ace_resid",
+                "oos_fwd", "oos_rev")
+
+
+def to_dict(g):
+    """The grid keyed by "<atl>_<ref>", e.g., "mdr_trop", with the range of each quantity over
+    all eight indices and over those for each Atlantic region, for citing ranges directly."""
+    rows = {f"{r.atl}_{r.ref}": {k: v for k, v in r.items() if k not in ("atl", "ref")}
+            for _, r in g.iterrows()}
+
+    def ranges(sub):
+        out = {k: [sub[k].min(), sub[k].max()] for k in RANGE_FIELDS}
+        for k in ("ace_atl_indep_ci", "ace_pac_total_ci"):
+            if k in sub:
+                lo, hi = np.stack(sub[k].values).T
+                out[k] = [lo.min(), hi.max()]
+        return out
+
+    summary = {"all": ranges(g), **{atl: ranges(g[g.atl == atl]) for atl in ATL}}
+    return {"indices": rows, "range": summary}
+
+
 def format_table(g, source):
     p = lambda x: f"{100 * x:.0f}%"
     ci2 = lambda r, k: (f" [{p(r[k][0])}, {p(r[k][1])}]" if k in r and isinstance(r[k], np.ndarray)

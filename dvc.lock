@@ -10,9 +10,9 @@ stages:
       size: 5
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/config.py
       hash: md5
       md5: 6b0f350b5c525cedbcde4bfbf759a23e
@@ -100,17 +100,17 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/analysis.py
       hash: md5
-      md5: 6cdb07b392117bbfe88a38122a2ede32
-      size: 7402
+      md5: 67c6187015af0cdacad773010f321a0a
+      size: 7833
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -121,8 +121,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -130,8 +130,8 @@ stages:
     outs:
     - path: outputs/key_results_rebuilt.json
       hash: md5
-      md5: 2d4f6d97e66345b69204f288ad20b194
-      size: 14580
+      md5: 003894d042eae29ba693da4ab6dd9786
+      size: 14831
     - path: outputs/key_results_rebuilt.md
       hash: md5
       md5: 5c1715656754f6574255aca0180deb54
@@ -170,17 +170,17 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/analysis.py
       hash: md5
-      md5: 6cdb07b392117bbfe88a38122a2ede32
-      size: 7402
+      md5: 67c6187015af0cdacad773010f321a0a
+      size: 7833
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -191,8 +191,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -200,8 +200,8 @@ stages:
     outs:
     - path: outputs/key_results_hadisst.json
       hash: md5
-      md5: 45e3a73d56fbd43ebd41b694bd0eabac
-      size: 14614
+      md5: 00a78dbd4e4e175367543154198dc284
+      size: 14863
     - path: outputs/key_results_hadisst.md
       hash: md5
       md5: 0a59780bbb69b28325b4815f00b299de
@@ -240,17 +240,17 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/analysis.py
       hash: md5
-      md5: 6cdb07b392117bbfe88a38122a2ede32
-      size: 7402
+      md5: 67c6187015af0cdacad773010f321a0a
+      size: 7833
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -261,8 +261,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -270,8 +270,8 @@ stages:
     outs:
     - path: outputs/key_results_cobe.json
       hash: md5
-      md5: b8d331158bb8d6b78bf0e7da06b5442e
-      size: 14574
+      md5: e15ed7d03e0de69a29ba04c09e5d8266
+      size: 14824
     - path: outputs/key_results_cobe.md
       hash: md5
       md5: 4acea53e4f041a8ad5826b62a2a5f469
@@ -291,17 +291,17 @@ stages:
       nfiles: 3
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/analysis.py
       hash: md5
-      md5: 6cdb07b392117bbfe88a38122a2ede32
-      size: 7402
+      md5: 67c6187015af0cdacad773010f321a0a
+      size: 7833
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -312,8 +312,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -321,8 +321,8 @@ stages:
     outs:
     - path: outputs/key_results_legacy.json
       hash: md5
-      md5: 5aaec488c4ae30a69c591df5b3797b24
-      size: 12388
+      md5: 8b9982cdf3e606c21b4c08e2f2e254ea
+      size: 12637
     - path: outputs/key_results_legacy.md
       hash: md5
       md5: 2412bc0499c9cc990f3bd5122e5f3ea0
@@ -361,13 +361,13 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -378,8 +378,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -387,8 +387,8 @@ stages:
     outs:
     - path: outputs/out_of_sample_rebuilt.json
       hash: md5
-      md5: d6666d8a9b20ba340333c601ac9b7a07
-      size: 16143
+      md5: 8a056da2d42425b9ffa48b2882b605c0
+      size: 22186
     - path: outputs/out_of_sample_rebuilt.md
       hash: md5
       md5: b6e0936be30644429a38c4e9dc12c0d1
@@ -427,13 +427,13 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -444,8 +444,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -453,8 +453,8 @@ stages:
     outs:
     - path: outputs/out_of_sample_hadisst.json
       hash: md5
-      md5: 68b837d12f5edcec52f07697fab72aa3
-      size: 16092
+      md5: 9a997541854d6371407d763856972ca8
+      size: 22124
     - path: outputs/out_of_sample_hadisst.md
       hash: md5
       md5: b61509e7f9e450bd14db71be553da2c1
@@ -493,13 +493,13 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -510,8 +510,8 @@ stages:
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -519,8 +519,8 @@ stages:
     outs:
     - path: outputs/out_of_sample_cobe.json
       hash: md5
-      md5: d1c60fbf54e9a0d36c482ecf337cd8f4
-      size: 16078
+      md5: 8a577bf2e3c596e4dcc23e46148fd099
+      size: 22122
     - path: outputs/out_of_sample_cobe.md
       hash: md5
       md5: cfe605961a58cb326f22a9807fb33b22
@@ -559,34 +559,38 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
       size: 991
     - path: src/tcattr/indices.py
       hash: md5
-      md5: 8961ca89d6e4319047dc173da5291847
-      size: 4625
+      md5: 2ffc9f02c1543a7dae7a27c3243e509a
+      size: 5518
     - path: src/tcattr/model.py
       hash: md5
       md5: df03bac5eb96b7aa2b7da7faa38bf4b5
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
       size: 649768
     outs:
+    - path: outputs/atlantic_index_variants_rebuilt.json
+      hash: md5
+      md5: 21138ee97babf57b79d1cf0e2f4f37a3
+      size: 13779
     - path: outputs/atlantic_index_variants_rebuilt.md
       hash: md5
       md5: e4dd5688f4b5bcb003ed09674dedb454
@@ -625,34 +629,38 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
       size: 991
     - path: src/tcattr/indices.py
       hash: md5
-      md5: 8961ca89d6e4319047dc173da5291847
-      size: 4625
+      md5: 2ffc9f02c1543a7dae7a27c3243e509a
+      size: 5518
     - path: src/tcattr/model.py
       hash: md5
       md5: df03bac5eb96b7aa2b7da7faa38bf4b5
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
       size: 649768
     outs:
+    - path: outputs/atlantic_index_variants_hadisst.json
+      hash: md5
+      md5: b0a74bade3cff4e333932d9593562e7d
+      size: 13840
     - path: outputs/atlantic_index_variants_hadisst.md
       hash: md5
       md5: ebab566116801427217d0fc8a1818f8d
@@ -691,34 +699,38 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
       size: 991
     - path: src/tcattr/indices.py
       hash: md5
-      md5: 8961ca89d6e4319047dc173da5291847
-      size: 4625
+      md5: 2ffc9f02c1543a7dae7a27c3243e509a
+      size: 5518
     - path: src/tcattr/model.py
       hash: md5
       md5: df03bac5eb96b7aa2b7da7faa38bf4b5
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
       size: 649768
     outs:
+    - path: outputs/atlantic_index_variants_cobe.json
+      hash: md5
+      md5: 2069b8d6f3cf39c1158af01b32c1d7b3
+      size: 13797
     - path: outputs/atlantic_index_variants_cobe.md
       hash: md5
       md5: 13b8700017be3e2e6e9f738f3e1d0a7c
@@ -757,13 +769,13 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -803,20 +815,72 @@ stages:
     deps:
     - path: .calkit/env-locks/tex.json
       hash: md5
-      md5: bc34760b285bf4bf41d9288ad7109316
-      size: 26663
+      md5: 41dc464f50c5521afc0420ec0f21bcf3
+      size: 32951
+    - path: outputs/atlantic_index_variants_cobe.json
+      hash: md5
+      md5: 2069b8d6f3cf39c1158af01b32c1d7b3
+      size: 13797
+    - path: outputs/atlantic_index_variants_hadisst.json
+      hash: md5
+      md5: b0a74bade3cff4e333932d9593562e7d
+      size: 13840
+    - path: outputs/atlantic_index_variants_rebuilt.json
+      hash: md5
+      md5: 21138ee97babf57b79d1cf0e2f4f37a3
+      size: 13779
+    - path: outputs/datasets_summary.json
+      hash: md5
+      md5: 5137b95af0b76c3e24f71c81fc690aac
+      size: 511
+    - path: outputs/fig_attribution_rebuilt.png
+      hash: md5
+      md5: f17cfae0cd8db1764e64e119aa721814
+      size: 159966
+    - path: outputs/key_results_cobe.json
+      hash: md5
+      md5: e15ed7d03e0de69a29ba04c09e5d8266
+      size: 14824
+    - path: outputs/key_results_hadisst.json
+      hash: md5
+      md5: 00a78dbd4e4e175367543154198dc284
+      size: 14863
+    - path: outputs/key_results_rebuilt.json
+      hash: md5
+      md5: 003894d042eae29ba693da4ab6dd9786
+      size: 14831
+    - path: outputs/out_of_sample_cobe.json
+      hash: md5
+      md5: 8a577bf2e3c596e4dcc23e46148fd099
+      size: 22122
+    - path: outputs/out_of_sample_hadisst.json
+      hash: md5
+      md5: 9a997541854d6371407d763856972ca8
+      size: 22124
+    - path: outputs/out_of_sample_rebuilt.json
+      hash: md5
+      md5: 8a056da2d42425b9ffa48b2882b605c0
+      size: 22186
+    - path: outputs/robustness_rebuilt.json
+      hash: md5
+      md5: fa924173d5ff794918cb8761faca1822
+      size: 3951
+    - path: paper/_calkit/values.tex
+      hash: md5
+      md5: dbaf5002b518448d2d6a998ce49593ad
+      size: 24953
     - path: paper/agujournal2019.cls
       hash: md5
       md5: b442a0d4e8a299883855595037ff6651
       size: 40688
-    - path: paper/figures/fig1_attribution.png
+    - path: paper/calkit.sty
       hash: md5
-      md5: f17cfae0cd8db1764e64e119aa721814
-      size: 159966
+      md5: b095f4ae51feaa5fe97149ffc7880284
+      size: 20181
     - path: paper/grl_paper.tex
       hash: md5
-      md5: 2ad22dccc8c55255dfc2e2101f032d61
-      size: 26318
+      md5: a5000e9a7285f749970f160891400bc9
+      size: 49460
     - path: paper/references.bib
       hash: md5
       md5: 0d4667f3c83413d9ea232eb613c12a32
@@ -828,8 +892,8 @@ stages:
     outs:
     - path: paper/grl_paper.pdf
       hash: md5
-      md5: 17b6699cbbfc5dccb76cb286383d1a23
-      size: 474914
+      md5: c12ef5446ebea4bd3f06dc6e5b3cf3e0
+      size: 474899
   deck:
     cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
       deck --source rebuilt"
@@ -864,17 +928,17 @@ stages:
       size: 852
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/analysis.py
       hash: md5
-      md5: 6cdb07b392117bbfe88a38122a2ede32
-      size: 7402
+      md5: 67c6187015af0cdacad773010f321a0a
+      size: 7833
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/data.py
       hash: md5
       md5: b5ef77646bd71f2e32cdf6d6970e36dc
@@ -885,16 +949,16 @@ stages:
       size: 65946
     - path: src/tcattr/indices.py
       hash: md5
-      md5: 8961ca89d6e4319047dc173da5291847
-      size: 4625
+      md5: 2ffc9f02c1543a7dae7a27c3243e509a
+      size: 5518
     - path: src/tcattr/model.py
       hash: md5
       md5: df03bac5eb96b7aa2b7da7faa38bf4b5
       size: 7823
     - path: src/tcattr/oos.py
       hash: md5
-      md5: 4032d473f1c0a4da3271f5e429b738ae
-      size: 1661
+      md5: 82087dfd687f3ba1b15e03de5ba0e4a0
+      size: 1949
     - path: uv.lock
       hash: md5
       md5: d4208366fe94d2abb2ae601f67f39df7
@@ -902,8 +966,8 @@ stages:
     outs:
     - path: outputs/Atlantic_TC_attribution_AGU_rebuilt.pptx
       hash: md5
-      md5: 29245d5b9ed8930c678d33113028b95c
-      size: 131518
+      md5: 4247d89c2c6107e5084e1138b38a9d3e
+      size: 131527
   forced:
     cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
       forced --model CanESM5"
@@ -930,13 +994,13 @@ stages:
       size: 11512
     - path: src/tcattr
       hash: md5
-      md5: 490a0e0351588eb78e8b9d780157c10f.dir
-      size: 130550
-      nfiles: 17
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
     - path: src/tcattr/cli.py
       hash: md5
-      md5: 6c2e83f54bfa35376c8386e864e00b68
-      size: 3587
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
     - path: src/tcattr/cmip6.py
       hash: md5
       md5: b91d3d6a8199b8b46717440ab2ef4138
@@ -966,3 +1030,171 @@ stages:
       hash: md5
       md5: d2cc8643c1f20f97e98a50f50431431a
       size: 7236
+  robustness:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      robustness --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/robustness.py
+      hash: md5
+      md5: 9a9546bea786521b75bb08154e07f5eb
+      size: 3859
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/robustness_rebuilt.json
+      hash: md5
+      md5: fa924173d5ff794918cb8761faca1822
+      size: 3951
+    - path: outputs/robustness_rebuilt.md
+      hash: md5
+      md5: 9f6e20926a99d75d426a03a6967ab385
+      size: 947
+  datasets:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      datasets"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: outputs/atlantic_index_variants_cobe.json
+      hash: md5
+      md5: 2069b8d6f3cf39c1158af01b32c1d7b3
+      size: 13797
+    - path: outputs/atlantic_index_variants_cobe.md
+      hash: md5
+      md5: 13b8700017be3e2e6e9f738f3e1d0a7c
+      size: 2550
+    - path: outputs/atlantic_index_variants_hadisst.json
+      hash: md5
+      md5: b0a74bade3cff4e333932d9593562e7d
+      size: 13840
+    - path: outputs/atlantic_index_variants_hadisst.md
+      hash: md5
+      md5: ebab566116801427217d0fc8a1818f8d
+      size: 2553
+    - path: outputs/atlantic_index_variants_rebuilt.json
+      hash: md5
+      md5: 21138ee97babf57b79d1cf0e2f4f37a3
+      size: 13779
+    - path: outputs/atlantic_index_variants_rebuilt.md
+      hash: md5
+      md5: e4dd5688f4b5bcb003ed09674dedb454
+      size: 2557
+    - path: outputs/key_results_cobe.json
+      hash: md5
+      md5: e15ed7d03e0de69a29ba04c09e5d8266
+      size: 14824
+    - path: outputs/key_results_cobe.md
+      hash: md5
+      md5: 4acea53e4f041a8ad5826b62a2a5f469
+      size: 3542
+    - path: outputs/key_results_hadisst.json
+      hash: md5
+      md5: 00a78dbd4e4e175367543154198dc284
+      size: 14863
+    - path: outputs/key_results_hadisst.md
+      hash: md5
+      md5: 0a59780bbb69b28325b4815f00b299de
+      size: 3555
+    - path: outputs/key_results_rebuilt.json
+      hash: md5
+      md5: 003894d042eae29ba693da4ab6dd9786
+      size: 14831
+    - path: outputs/key_results_rebuilt.md
+      hash: md5
+      md5: 5c1715656754f6574255aca0180deb54
+      size: 3544
+    - path: outputs/out_of_sample_cobe.json
+      hash: md5
+      md5: 8a577bf2e3c596e4dcc23e46148fd099
+      size: 22122
+    - path: outputs/out_of_sample_cobe.md
+      hash: md5
+      md5: cfe605961a58cb326f22a9807fb33b22
+      size: 2256
+    - path: outputs/out_of_sample_hadisst.json
+      hash: md5
+      md5: 9a997541854d6371407d763856972ca8
+      size: 22124
+    - path: outputs/out_of_sample_hadisst.md
+      hash: md5
+      md5: b61509e7f9e450bd14db71be553da2c1
+      size: 2260
+    - path: outputs/out_of_sample_rebuilt.json
+      hash: md5
+      md5: 8a056da2d42425b9ffa48b2882b605c0
+      size: 22186
+    - path: outputs/out_of_sample_rebuilt.md
+      hash: md5
+      md5: b6e0936be30644429a38c4e9dc12c0d1
+      size: 2260
+    - path: src/tcattr
+      hash: md5
+      md5: fe3b91b4a59c9474607b215727b99ad0.dir
+      size: 138308
+      nfiles: 19
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: baf514a05ae6097637f4ff4c1bf84ed9
+      size: 4329
+    - path: src/tcattr/datasets.py
+      hash: md5
+      md5: 1ba18bc100d231b5662ece5fe8ea7647
+      size: 1545
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/datasets_summary.json
+      hash: md5
+      md5: 5137b95af0b76c3e24f71c81fc690aac
+      size: 511

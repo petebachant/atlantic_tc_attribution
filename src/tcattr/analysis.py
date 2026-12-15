@@ -14,13 +14,20 @@ def key_results(source="rebuilt", y0=1980, nboot=0):
 
     r["trend_RSST_dec"] = 10 * m.slope(d.RSST, t)
     r["trend_RN34_dec"] = 10 * m.slope(d.RN34, t)
+    # The tropical mean both indices are referenced to, and RN34 over the whole record
+    trop = sst[(sst.year >= y0)]
+    r["trend_trop20_dec"] = 10 * m.slope(trop.trop20_ASO, trop.year)
+    d_all = m.period(m.build(sst, tc), 1950)
+    r["trend_RN34_1950_dec"] = 10 * m.slope(d_all.RN34, d_all.year)
     r["corr_raw"] = np.corrcoef(d.RSST, d.RN34)[0, 1]
     r["corr_detrended"] = np.corrcoef(m.detrend(d.RSST.values, t), m.detrend(d.RN34.values, t))[0, 1]
 
     for k in m.METRICS:
         a = m.attribute(d, k)
         r[k] = dict(beta=a.beta, se=a.fit.bse[1:3], trend_dec=10 * a.trend,
-                    contrib_dec=10 * a.contrib, obs_dec=10 * a.obs, share=a.share)
+                    contrib_dec=10 * a.contrib, obs_dec=10 * a.obs, share=a.share,
+                    # The observed trend as a percentage change per decade
+                    obs_pct_dec=np.expm1(10 * a.obs))
     r["beta_RN34_alone"] = m.single_predictor_beta(d, "ACE", "RN34")
     r["mediation"] = m.mediation(d)
 

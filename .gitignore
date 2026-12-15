@@ -5,3 +5,5 @@ __pycache__/
 # raw downloads are re-creatable with `uv run tcattr fetch` (checksums in data/processed/manifest.json)
 data/raw/
 ~$*
+
+paper/calkit.sty
