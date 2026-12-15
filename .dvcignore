@@ -2,5 +2,6 @@
 # the performance. Learn more at
 # https://dvc.org/doc/user-guide/dvcignore
 
-# Python bytecode changes as stages run; not a real input
-__pycache__/
+# >>> calkit environment source ignores (managed by calkit) >>>
+/src/tcattr/**/__pycache__/
+# <<< calkit environment source ignores <<<
