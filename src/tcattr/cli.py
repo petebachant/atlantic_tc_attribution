@@ -1,7 +1,26 @@
 """Command line entry point: `uv run tcattr {fetch,report,oos,indices,forced,figure,deck,all}`."""
 import argparse
+import json
+
+import numpy as np
 
 from .config import OUTPUTS
+
+
+def _jsonable(x):
+    """Results dicts -> JSON: tuple keys joined with '_', arrays to lists."""
+    if isinstance(x, dict):
+        return {("_".join(map(str, k)) if isinstance(k, tuple) else str(k)): _jsonable(v)
+                for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_jsonable(v) for v in x]
+    if isinstance(x, (np.ndarray, np.generic)) or hasattr(x, "tolist"):
+        return x.tolist()
+    return x
+
+
+def _write_json(res, path):
+    path.write_text(json.dumps(_jsonable(res), indent=2) + "\n")
 
 
 def main(argv=None):
@@ -24,15 +43,19 @@ def main(argv=None):
         print(fetch_all(force=getattr(a, "force", False)))
     if a.cmd in ("report", "all"):
         from .analysis import format_report, key_results
-        txt = format_report(key_results(a.source, nboot=a.nboot), a.source)
+        res = key_results(a.source, nboot=a.nboot)
+        txt = format_report(res, a.source)
         OUTPUTS.mkdir(exist_ok=True)
         (OUTPUTS / f"key_results_{a.source}.md").write_text(txt + "\n")
+        _write_json(res, OUTPUTS / f"key_results_{a.source}.json")
         print(txt)
     if a.cmd in ("oos", "all"):
         from .oos import format_table, run
-        txt = format_table(run(a.source, nb=a.nboot), a.source)
+        res = run(a.source, nb=a.nboot)
+        txt = format_table(res, a.source)
         OUTPUTS.mkdir(exist_ok=True)
         (OUTPUTS / f"out_of_sample_{a.source}.md").write_text(txt + "\n")
+        _write_json(res, OUTPUTS / f"out_of_sample_{a.source}.json")
         print(txt)
     if a.cmd in ("indices", "all"):
         from .indices import format_table, grid

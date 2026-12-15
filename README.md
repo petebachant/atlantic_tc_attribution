@@ -11,6 +11,8 @@ The sensitivities come from a log-link quasi-Poisson regression of activity on b
 ## Running it
 Requires [uv](https://docs.astral.sh/uv/) and Python ≥ 3.12.
 
+The project is a [Calkit](https://calkit.org) project: `calkit.yaml` defines the environments and a pipeline that rebuilds every output, from the data downloads to the paper PDF. `calkit run` runs whatever is out of date, and `calkit status` shows what that is. The individual steps can also be run directly:
+
 ```
 uv run tcattr fetch                                  # download HURDAT2, ERSSTv5, HadISST, COBE-SST2, CPC RONI -> data/processed
 uv run tcattr report [--source legacy|hadisst|cobe]  # key results -> outputs/key_results_<source>.md

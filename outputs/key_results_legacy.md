@@ -34,3 +34,17 @@ Block bootstrap (5/50/95%, ln units per decade):
   satl TS  RSST [0.    0.038 0.107] RN34 [0.006 0.029 0.053] obs [0.128 0.191 0.249] P(RSST>RN34)=0.61 P(RN34>0)=0.98
   satl HU  RSST [0.017 0.062 0.146] RN34 [0.01  0.046 0.082] obs [0.045 0.125 0.194] P(RSST>RN34)=0.66 P(RN34>0)=0.98
   satl MH  RSST [0.007 0.063 0.147] RN34 [0.012 0.056 0.108] obs [0.076 0.212 0.334] P(RSST>RN34)=0.55 P(RN34>0)=0.98
+
+Non-overlapping decomposition of the ACE trend (shares of the observed trend):
+Atlantic net of Pacific + Pacific total (direct + via RSST) + fitted time term.
+  trop   Atl. 80% + Pac. total 31% + time term -11% = 100% (Pac. direct 14%)
+5-95% ranges (components / point observed trend), by bootstrap block length L:
+  trop   L= 3: atl_indep [28%, 178%], pac_total [5%, 64%], pac_direct [-4%, 39%], resid [-96%, 80%]; P(Pac. total > 0) = 0.98
+  trop   L= 5: atl_indep [22%, 181%], pac_total [7%, 63%], pac_direct [-6%, 38%], resid [-109%, 83%]; P(Pac. total > 0) = 0.98
+  trop   L= 7: atl_indep [20%, 202%], pac_total [5%, 66%], pac_direct [-6%, 41%], resid [-126%, 83%]; P(Pac. total > 0) = 0.98
+  trop   L=10: atl_indep [12%, 234%], pac_total [7%, 65%], pac_direct [-12%, 38%], resid [-177%, 87%]; P(Pac. total > 0) = 0.98
+
+ACE sensitivities by estimator (RSST, RN34):
+  trop   Gamma GLM [ 1.14 -0.19], OLS ln(ACE) [ 1.16 -0.17]
+
+Out of sample (fit 1950-79): beta RN34 0.04 (alone -0.10) -> Pacific share of the 1980-2025 trend: direct -4%, total 10%

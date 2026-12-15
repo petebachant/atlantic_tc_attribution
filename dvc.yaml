@@ -1,0 +1,248 @@
+stages:
+  fetch-data:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      fetch"
+    deps:
+      - src/tcattr/fetch.py
+      - src/tcattr/hurdat.py
+      - src/tcattr/ersst.py
+      - src/tcattr/hadisst.py
+      - src/tcattr/roni.py
+      - src/tcattr/config.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+    outs:
+      - data/processed/atlantic_tc.csv:
+          cache: false
+          persist: false
+      - data/processed/cpc_roni_aso.csv:
+          cache: false
+          persist: false
+      - data/processed/ersst5_seasonal.csv:
+          cache: false
+          persist: false
+      - data/processed/hadisst_seasonal.csv:
+          cache: false
+          persist: false
+      - data/processed/cobe2_seasonal.csv:
+          cache: false
+          persist: false
+      - data/processed/manifest.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'fetch-data' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  report:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      report --source ${item.source}"
+    deps:
+      - src/tcattr/analysis.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/oos.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/key_results_${item.source}.md:
+          cache: false
+          persist: false
+      - outputs/key_results_${item.source}.json:
+          cache: false
+          persist: false
+    matrix:
+      source:
+        - rebuilt
+        - hadisst
+        - cobe
+    desc: Automatically generated from the 'report' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  report-legacy:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      report --source legacy"
+    deps:
+      - data/legacy
+      - src/tcattr/analysis.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/oos.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+    outs:
+      - outputs/key_results_legacy.md:
+          cache: false
+          persist: false
+      - outputs/key_results_legacy.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'report-legacy' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  oos:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      oos --source ${item.source}"
+    deps:
+      - src/tcattr/oos.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/out_of_sample_${item.source}.md:
+          cache: false
+          persist: false
+      - outputs/out_of_sample_${item.source}.json:
+          cache: false
+          persist: false
+    matrix:
+      source:
+        - rebuilt
+        - hadisst
+        - cobe
+    desc: Automatically generated from the 'oos' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  indices:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      indices --source ${item.source}"
+    deps:
+      - src/tcattr/indices.py
+      - src/tcattr/oos.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/atlantic_index_variants_${item.source}.md:
+          cache: false
+          persist: false
+    matrix:
+      source:
+        - rebuilt
+        - hadisst
+        - cobe
+    desc: Automatically generated from the 'indices' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  figure:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      figure --source rebuilt"
+    deps:
+      - src/tcattr/figure.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/fig_attribution_rebuilt.png:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'figure' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  paper-figure:
+    cmd: bash --noprofile --norc -c "cp outputs/fig_attribution_rebuilt.png
+      paper/figures/fig1_attribution.png"
+    deps:
+      - outputs/fig_attribution_rebuilt.png
+    outs:
+      - paper/figures/fig1_attribution.png:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'paper-figure' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  paper:
+    cmd: calkit latex build -e tex --no-check paper/grl_paper.tex
+    deps:
+      - paper/grl_paper.tex
+      - paper/references.bib
+      - paper/agujournal2019.cls
+      - paper/trackchanges.sty
+      - paper/figures/fig1_attribution.png
+      - .calkit/env-locks/tex.json
+    outs:
+      - paper/grl_paper.pdf:
+          cache: false
+    desc: Automatically generated from the 'paper' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  deck:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      deck --source rebuilt"
+    deps:
+      - src/tcattr/deck.py
+      - src/tcattr/analysis.py
+      - src/tcattr/indices.py
+      - src/tcattr/oos.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/hadisst_seasonal.csv
+      - data/processed/cobe2_seasonal.csv
+      - data/processed/manifest.json
+    outs:
+      - outputs/Atlantic_TC_attribution_AGU_rebuilt.pptx:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'deck' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  forced:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr
+      forced --model CanESM5"
+    deps:
+      - data/processed/cmip6/CanESM5.csv
+      - data/processed/ersst5_seasonal.csv
+      - data/processed/atlantic_tc.csv
+      - data/processed/cpc_roni_aso.csv
+      - src/tcattr/forced.py
+      - src/tcattr/cmip6.py
+      - src/tcattr/model.py
+      - src/tcattr/data.py
+      - src/tcattr/cli.py
+      - uv.lock
+      - .python-version
+      - src/tcattr
+    outs:
+      - outputs/forced_split_CanESM5.md:
+          cache: false
+          persist: false
+      - outputs/fig_forced_CanESM5.png:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'forced' stage in calkit.yaml.
+      Changes made here will be overwritten.

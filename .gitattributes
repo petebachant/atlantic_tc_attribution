@@ -6,3 +6,7 @@
 *.bat text=auto eol=crlf
 *.cmd text=auto eol=crlf
 # <<< calkit line endings <<<
+
+# >>> calkit generated files (managed by calkit) >>>
+/.calkit/** text eol=lf
+# <<< calkit generated files <<<

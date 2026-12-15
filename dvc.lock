@@ -1,0 +1,966 @@
+schema: '2.0'
+stages:
+  fetch-data:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr fetch"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/config.py
+      hash: md5
+      md5: 6b0f350b5c525cedbcde4bfbf759a23e
+      size: 1710
+    - path: src/tcattr/ersst.py
+      hash: md5
+      md5: 466d7c884eeb5c6bbb3c0b7833c1b32b
+      size: 2972
+    - path: src/tcattr/fetch.py
+      hash: md5
+      md5: 2e7a10b47f443124ab63ae00b15788b8
+      size: 3000
+    - path: src/tcattr/hadisst.py
+      hash: md5
+      md5: a8a5de8d6e74c8f3f141534ef8dbbe75
+      size: 1431
+    - path: src/tcattr/hurdat.py
+      hash: md5
+      md5: e3c0261911765d14eda3c0977986bbe4
+      size: 2811
+    - path: src/tcattr/roni.py
+      hash: md5
+      md5: 11c3e7126630913e75e0a041fca354a1
+      size: 280
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+  report@rebuilt:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
+      --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/analysis.py
+      hash: md5
+      md5: 6cdb07b392117bbfe88a38122a2ede32
+      size: 7402
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/key_results_rebuilt.json
+      hash: md5
+      md5: 2d4f6d97e66345b69204f288ad20b194
+      size: 14580
+    - path: outputs/key_results_rebuilt.md
+      hash: md5
+      md5: 5c1715656754f6574255aca0180deb54
+      size: 3544
+  report@hadisst:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
+      --source hadisst"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/analysis.py
+      hash: md5
+      md5: 6cdb07b392117bbfe88a38122a2ede32
+      size: 7402
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/key_results_hadisst.json
+      hash: md5
+      md5: 45e3a73d56fbd43ebd41b694bd0eabac
+      size: 14614
+    - path: outputs/key_results_hadisst.md
+      hash: md5
+      md5: 0a59780bbb69b28325b4815f00b299de
+      size: 3555
+  report@cobe:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
+      --source cobe"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/analysis.py
+      hash: md5
+      md5: 6cdb07b392117bbfe88a38122a2ede32
+      size: 7402
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/key_results_cobe.json
+      hash: md5
+      md5: b8d331158bb8d6b78bf0e7da06b5442e
+      size: 14574
+    - path: outputs/key_results_cobe.md
+      hash: md5
+      md5: 4acea53e4f041a8ad5826b62a2a5f469
+      size: 3542
+  report-legacy:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
+      --source legacy"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/legacy
+      hash: md5
+      md5: da07a439a4a7a295a39858c963f4762b.dir
+      size: 8900
+      nfiles: 3
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/analysis.py
+      hash: md5
+      md5: 6cdb07b392117bbfe88a38122a2ede32
+      size: 7402
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/key_results_legacy.json
+      hash: md5
+      md5: 5aaec488c4ae30a69c591df5b3797b24
+      size: 12388
+    - path: outputs/key_results_legacy.md
+      hash: md5
+      md5: 2412bc0499c9cc990f3bd5122e5f3ea0
+      size: 2902
+  oos@rebuilt:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
+      --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/out_of_sample_rebuilt.json
+      hash: md5
+      md5: d6666d8a9b20ba340333c601ac9b7a07
+      size: 16143
+    - path: outputs/out_of_sample_rebuilt.md
+      hash: md5
+      md5: b6e0936be30644429a38c4e9dc12c0d1
+      size: 2260
+  oos@hadisst:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
+      --source hadisst"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/out_of_sample_hadisst.json
+      hash: md5
+      md5: 68b837d12f5edcec52f07697fab72aa3
+      size: 16092
+    - path: outputs/out_of_sample_hadisst.md
+      hash: md5
+      md5: b61509e7f9e450bd14db71be553da2c1
+      size: 2260
+  oos@cobe:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
+      --source cobe"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/out_of_sample_cobe.json
+      hash: md5
+      md5: d1c60fbf54e9a0d36c482ecf337cd8f4
+      size: 16078
+    - path: outputs/out_of_sample_cobe.md
+      hash: md5
+      md5: cfe605961a58cb326f22a9807fb33b22
+      size: 2256
+  indices@rebuilt:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
+      --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/indices.py
+      hash: md5
+      md5: 8961ca89d6e4319047dc173da5291847
+      size: 4625
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/atlantic_index_variants_rebuilt.md
+      hash: md5
+      md5: e4dd5688f4b5bcb003ed09674dedb454
+      size: 2557
+  indices@hadisst:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
+      --source hadisst"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/indices.py
+      hash: md5
+      md5: 8961ca89d6e4319047dc173da5291847
+      size: 4625
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/atlantic_index_variants_hadisst.md
+      hash: md5
+      md5: ebab566116801427217d0fc8a1818f8d
+      size: 2553
+  indices@cobe:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
+      --source cobe"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/indices.py
+      hash: md5
+      md5: 8961ca89d6e4319047dc173da5291847
+      size: 4625
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/atlantic_index_variants_cobe.md
+      hash: md5
+      md5: 13b8700017be3e2e6e9f738f3e1d0a7c
+      size: 2550
+  figure:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr figure
+      --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/figure.py
+      hash: md5
+      md5: 22f5677c0a948cc0a23f4f101390e3c2
+      size: 2600
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/fig_attribution_rebuilt.png
+      hash: md5
+      md5: f17cfae0cd8db1764e64e119aa721814
+      size: 159966
+  paper-figure:
+    cmd: bash --noprofile --norc -c "cp outputs/fig_attribution_rebuilt.png paper/figures/fig1_attribution.png"
+    deps:
+    - path: outputs/fig_attribution_rebuilt.png
+      hash: md5
+      md5: f17cfae0cd8db1764e64e119aa721814
+      size: 159966
+    outs:
+    - path: paper/figures/fig1_attribution.png
+      hash: md5
+      md5: f17cfae0cd8db1764e64e119aa721814
+      size: 159966
+  paper:
+    cmd: calkit latex build -e tex --no-check paper/grl_paper.tex
+    deps:
+    - path: .calkit/env-locks/tex.json
+      hash: md5
+      md5: bc34760b285bf4bf41d9288ad7109316
+      size: 26663
+    - path: paper/agujournal2019.cls
+      hash: md5
+      md5: b442a0d4e8a299883855595037ff6651
+      size: 40688
+    - path: paper/figures/fig1_attribution.png
+      hash: md5
+      md5: f17cfae0cd8db1764e64e119aa721814
+      size: 159966
+    - path: paper/grl_paper.tex
+      hash: md5
+      md5: 2ad22dccc8c55255dfc2e2101f032d61
+      size: 26318
+    - path: paper/references.bib
+      hash: md5
+      md5: 0d4667f3c83413d9ea232eb613c12a32
+      size: 8378
+    - path: paper/trackchanges.sty
+      hash: md5
+      md5: 09689e5e9db973d136f0537b8570fadf
+      size: 26287
+    outs:
+    - path: paper/grl_paper.pdf
+      hash: md5
+      md5: 17b6699cbbfc5dccb76cb286383d1a23
+      size: 474914
+  deck:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr deck
+      --source rebuilt"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cobe2_seasonal.csv
+      hash: md5
+      md5: cb5af20b0ca888dd69d6667aa83023f7
+      size: 11512
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: data/processed/hadisst_seasonal.csv
+      hash: md5
+      md5: 8359b06b872caf12ef67dab1fda78cc4
+      size: 11512
+    - path: data/processed/manifest.json
+      hash: md5
+      md5: 59fe8ba95da8835cdd6ae03444978b05
+      size: 852
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/analysis.py
+      hash: md5
+      md5: 6cdb07b392117bbfe88a38122a2ede32
+      size: 7402
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/deck.py
+      hash: md5
+      md5: 779f24d300b9f5cea6eb711a4d9755cb
+      size: 65946
+    - path: src/tcattr/indices.py
+      hash: md5
+      md5: 8961ca89d6e4319047dc173da5291847
+      size: 4625
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: src/tcattr/oos.py
+      hash: md5
+      md5: 4032d473f1c0a4da3271f5e429b738ae
+      size: 1661
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/Atlantic_TC_attribution_AGU_rebuilt.pptx
+      hash: md5
+      md5: db914f1b15eb123b114d0ec5ffb34e08
+      size: 131525
+  forced:
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr forced
+      --model CanESM5"
+    deps:
+    - path: .python-version
+      hash: md5
+      md5: 61939823fbcc7e8de3b61ab105331baf
+      size: 5
+    - path: data/processed/atlantic_tc.csv
+      hash: md5
+      md5: 20aaa7b690f14dfedb30a0c667211d47
+      size: 1568
+    - path: data/processed/cmip6/CanESM5.csv
+      hash: md5
+      md5: 40727e540dab3570dc4e932fc3c843e1
+      size: 1030685
+    - path: data/processed/cpc_roni_aso.csv
+      hash: md5
+      md5: 4b54f2ea21bd7a059d903b71f939b136
+      size: 819
+    - path: data/processed/ersst5_seasonal.csv
+      hash: md5
+      md5: 66db1ee28d416d63614a25cdd1f5a3e5
+      size: 11512
+    - path: src/tcattr
+      hash: md5
+      md5: 490a0e0351588eb78e8b9d780157c10f.dir
+      size: 130550
+      nfiles: 17
+    - path: src/tcattr/cli.py
+      hash: md5
+      md5: 6c2e83f54bfa35376c8386e864e00b68
+      size: 3587
+    - path: src/tcattr/cmip6.py
+      hash: md5
+      md5: b91d3d6a8199b8b46717440ab2ef4138
+      size: 6954
+    - path: src/tcattr/data.py
+      hash: md5
+      md5: b5ef77646bd71f2e32cdf6d6970e36dc
+      size: 991
+    - path: src/tcattr/forced.py
+      hash: md5
+      md5: a49c014aaf45b8ca98f6cdd825c14b10
+      size: 16757
+    - path: src/tcattr/model.py
+      hash: md5
+      md5: df03bac5eb96b7aa2b7da7faa38bf4b5
+      size: 7823
+    - path: uv.lock
+      hash: md5
+      md5: d4208366fe94d2abb2ae601f67f39df7
+      size: 649768
+    outs:
+    - path: outputs/fig_forced_CanESM5.png
+      hash: md5
+      md5: 19b262c135518656f611c29c832bc0e9
+      size: 389869
+    - path: outputs/forced_split_CanESM5.md
+      hash: md5
+      md5: d2cc8643c1f20f97e98a50f50431431a
+      size: 7236

@@ -11,6 +11,9 @@ Next, split (a) into its aerosol, GHG, and internal parts.
 The first pass (Cowork sandbox, offline) has been rebuilt as a reproducible `uv` package, `src/tcattr`. On the frozen first-pass data it reproduces every key result below exactly; on data rebuilt from primary sources it agrees to within about 1 percentage point. The first-pass outputs are `attribution_writeup.md`, `fig_attribution.png`, and `Atlantic_TC_attribution_AGU.pptx`. The original scripts in `code/` are kept for reference only and are superseded.
 
 ## How to run
+This is a Calkit project. `calkit.yaml` defines the environments (`main`: uv; `tex`: TeX Live) and the pipeline: `fetch-data` → `report`, `report-legacy`, `oos`, `indices` (each over rebuilt/hadisst/cobe), `figure` → `paper-figure` → `paper`, plus `deck` and `forced`. `calkit run` reruns what's stale; `calkit status` lists it. Edit `calkit.yaml`, never `dvc.yaml`. `report` and `oos` also write JSON (`outputs/*.json`), which the `questions` in `calkit.yaml` cite; after a run, `calkit check questions`.
+
+The underlying commands:
 ```
 uv run tcattr fetch                       # download HURDAT2, ERSSTv5 (OPeNDAP subset), CPC RONI -> data/processed
 uv run tcattr report [--source legacy|hadisst|cobe]  # key results -> outputs/key_results_<source>.md

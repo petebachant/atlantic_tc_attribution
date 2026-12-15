@@ -16,6 +16,8 @@ def run(source="rebuilt", nb=2000, metrics=("ACE", "HU", "MH", "TS"), refs=("tro
         for k in metrics:
             res[(ref, "early->late", k)] = m.out_of_sample(early, late, k, nb=nb)
             res[(ref, "late->early", k)] = m.out_of_sample(late, early, k, nb=nb)
+    for r in res.values():
+        r["ratio"] = r["predicted"] / r["observed"]  # share of the observed trend predicted
     return res
 
 

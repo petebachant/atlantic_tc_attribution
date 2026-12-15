@@ -1,1 +1,314 @@
 # yaml-language-server: $schema=https://docs.calkit.org/schemas/calkit.json
+name: atlantic-tc-attribution
+title: >-
+  Relative Atlantic warming and a La Niña-like Pacific trend in the post-1980
+  increase in North Atlantic hurricane activity
+description: >-
+  Statistical decomposition of the 1980-2025 trend in North Atlantic ACE into
+  contributions from relative MDR SST (RSST) and relative Niño-3.4 SST (RN34).
+  Built largely by an AI agent (Claude); see the paper's Use of AI Tools
+  section and docs/notes.md.
+
+environments:
+  main:
+    kind: uv
+    path: pyproject.toml
+    description: The tcattr package and its dependencies.
+  tex:
+    kind: texlive
+    release: 2025
+
+datasets:
+  - path: data/legacy
+    title: First-pass tables (frozen)
+    description: >-
+      Tables from the first, offline pass in a sandbox: ACE and storm counts
+      from the CSU/HURDAT2 table on Wikipedia, ERSSTv5 regional means, and
+      CPC RONI. Kept as the regression baseline; not rebuilt by the pipeline.
+  - path: data/processed/cmip6/CanESM5.csv
+    title: CanESM5 DAMIP regional SSTs
+    description: >-
+      Regional ASO SST means from CanESM5 single-forcing runs (Pangeo/ESGF),
+      written by tcattr.cmip6.fetch_model in an interactive session. Not
+      used in the paper; no pipeline stage rebuilds it.
+
+pipeline:
+  stages:
+    fetch-data:
+      kind: shell-command
+      environment: main
+      command: tcattr fetch
+      description: >-
+        Download HURDAT2, ERSSTv5, HadISST1.1, COBE-SST2 and CPC RONI and
+        build the regional seasonal tables.
+      inputs:
+        - src/tcattr/fetch.py
+        - src/tcattr/hurdat.py
+        - src/tcattr/ersst.py
+        - src/tcattr/hadisst.py
+        - src/tcattr/roni.py
+        - src/tcattr/config.py
+      outputs:
+        - path: data/processed/atlantic_tc.csv
+          storage: git
+        - path: data/processed/cpc_roni_aso.csv
+          storage: git
+        - path: data/processed/ersst5_seasonal.csv
+          storage: git
+        - path: data/processed/hadisst_seasonal.csv
+          storage: git
+        - path: data/processed/cobe2_seasonal.csv
+          storage: git
+        - path: data/processed/manifest.json
+          storage: git
+    report:
+      kind: shell-command
+      environment: main
+      command: tcattr report --source {source}
+      description: Headline numbers (trends, sensitivities, shares, bootstrap).
+      iterate_over:
+        - arg_name: source
+          values: [rebuilt, hadisst, cobe]
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/analysis.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/oos.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/key_results_{source}.md
+          storage: git
+        - path: outputs/key_results_{source}.json
+          storage: git
+    report-legacy:
+      kind: shell-command
+      environment: main
+      command: tcattr report --source legacy
+      description: Headline numbers on the frozen first-pass tables.
+      inputs:
+        - data/legacy
+        - src/tcattr/analysis.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/oos.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/key_results_legacy.md
+          storage: git
+        - path: outputs/key_results_legacy.json
+          storage: git
+    oos:
+      kind: shell-command
+      environment: main
+      command: tcattr oos --source {source}
+      description: >-
+        Out-of-sample tests: fit 1950-79, predict 1980-2025, and the reverse.
+      iterate_over:
+        - arg_name: source
+          values: [rebuilt, hadisst, cobe]
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/oos.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/out_of_sample_{source}.md
+          storage: git
+        - path: outputs/out_of_sample_{source}.json
+          storage: git
+    indices:
+      kind: shell-command
+      environment: main
+      command: tcattr indices --source {source}
+      description: Grid of Atlantic region x reference region.
+      iterate_over:
+        - arg_name: source
+          values: [rebuilt, hadisst, cobe]
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/indices.py
+        - src/tcattr/oos.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/atlantic_index_variants_{source}.md
+          storage: git
+    figure:
+      kind: shell-command
+      environment: main
+      command: tcattr figure --source rebuilt
+      description: >-
+        Time series of ACE and the predictors, and the decomposition of the
+        ACE trend (paper Figure 1).
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/figure.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/fig_attribution_rebuilt.png
+          storage: git
+    paper-figure:
+      kind: shell-command
+      environment: _system
+      command: >-
+        cp outputs/fig_attribution_rebuilt.png
+        paper/figures/fig1_attribution.png
+      description: Copy the main figure into the paper's folder.
+      inputs:
+        - outputs/fig_attribution_rebuilt.png
+      outputs:
+        - path: paper/figures/fig1_attribution.png
+          storage: git
+    paper:
+      kind: latex
+      environment: tex
+      target_path: paper/grl_paper.tex
+      pdf_storage: git
+      description: The GRL-format preprint.
+      inputs:
+        - paper/references.bib
+        - paper/agujournal2019.cls
+        - paper/trackchanges.sty
+        - paper/figures/fig1_attribution.png
+    deck:
+      kind: shell-command
+      environment: main
+      command: tcattr deck --source rebuilt
+      description: AGU talk with native charts; every number computed live.
+      inputs:
+        - from_stage_outputs: fetch-data
+        - src/tcattr/deck.py
+        - src/tcattr/analysis.py
+        - src/tcattr/indices.py
+        - src/tcattr/oos.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/Atlantic_TC_attribution_AGU_rebuilt.pptx
+          storage: git
+    forced:
+      kind: shell-command
+      environment: main
+      command: tcattr forced --model CanESM5
+      description: >-
+        Exploratory forced/internal split of RSST with CanESM5 single-forcing
+        runs (paused; not in the paper).
+      inputs:
+        - data/processed/cmip6/CanESM5.csv
+        - data/processed/ersst5_seasonal.csv
+        - data/processed/atlantic_tc.csv
+        - data/processed/cpc_roni_aso.csv
+        - src/tcattr/forced.py
+        - src/tcattr/cmip6.py
+        - src/tcattr/model.py
+        - src/tcattr/data.py
+        - src/tcattr/cli.py
+      outputs:
+        - path: outputs/forced_split_CanESM5.md
+          storage: git
+        - path: outputs/fig_forced_CanESM5.png
+          storage: git
+
+questions:
+  - name: atlantic-share
+    question: >-
+      How much of the 1980-2025 trend in North Atlantic ACE is associated
+      with relative MDR warming (RSST)?
+    approach: >-
+      Fit a log-link quasi-Poisson GLM of ACE on RSST, RN34 and year,
+      multiply each sensitivity by its predictor's trend, and assign the
+      RSST-RN34 covariance to the Pacific.
+    answer: >-
+      Relative MDR warming, net of its Pacific-related part, is associated
+      with {atl:.0%} of the observed ACE trend of {obs:.3f} ln units per
+      decade, but the 5-95% range is wide: {atl_lo:.0%} to {atl_hi:.0%}.
+    evidence:
+      - kind: result
+        path: outputs/key_results_rebuilt.json
+        values:
+          atl: decomposition_share.trop.atl_indep
+          obs: ACE.obs_dec
+          atl_lo: decomp_boot.trop_5.share.0.0
+          atl_hi: decomp_boot.trop_5.share.1.0
+      - kind: figure
+        path: paper/figures/fig1_attribution.png
+        explanation: Panel b, left group.
+      - kind: publication
+        path: paper/grl_paper.pdf
+        section: "3.1"
+        label: sec:insample
+  - name: pacific-share
+    question: >-
+      How much of the 1980-2025 trend in North Atlantic ACE is associated
+      with the La Niña-like trend in relative Niño-3.4 SST (RN34)?
+    approach: >-
+      Same regression; the Pacific total is the direct RN34 contribution
+      plus the part of the RSST trend that covaries with RN34.
+    answer: >-
+      About {pac:.0%} with ERSSTv5 (5-95%: {pac_lo:.0%} to {pac_hi:.0%}),
+      positive in {p_pos:.0%} of bootstrap resamples; {pac_had:.0%} with
+      HadISST1.1 and {pac_cobe:.0%} with COBE-SST2.
+    evidence:
+      - kind: result
+        path: outputs/key_results_rebuilt.json
+        values:
+          pac: decomposition_share.trop.pac_total
+          pac_lo: decomp_boot.trop_5.share.0.1
+          pac_hi: decomp_boot.trop_5.share.1.1
+          p_pos: decomp_boot.trop_5.p_pac_pos
+      - kind: value
+        path: outputs/key_results_hadisst.json
+        key: decomposition_share.trop.pac_total
+        name: pac_had
+      - kind: value
+        path: outputs/key_results_cobe.json
+        key: decomposition_share.trop.pac_total
+        name: pac_cobe
+      - kind: figure
+        path: paper/figures/fig1_attribution.png
+        explanation: Panel b, "Pacific (total)" bars.
+      - kind: publication
+        path: paper/grl_paper.pdf
+        section: "3.1"
+        label: sec:insample
+  - name: out-of-sample
+    question: >-
+      Do sensitivities fit on 1950-1979 predict the 1980-2025 ACE trend?
+    approach: >-
+      Fit the regression on one period, multiply its sensitivities by the
+      other period's predictor trends, and compare with the observed trend.
+    answer: >-
+      Yes for the Atlantic side: fit on 1950-1979, the model predicts
+      {fwd:.0%} of the 1980-2025 trend, and fit on 1980-2025 it hindcasts
+      {rev:.0%} of the 1950-1979 trend. It supports the Pacific share less:
+      the early-period RN34 sensitivity implies a Pacific share of only
+      {pac_early:.0%}.
+    evidence:
+      - kind: result
+        path: outputs/out_of_sample_rebuilt.json
+        values:
+          fwd: trop_early->late_ACE.ratio
+          rev: trop_late->early_ACE.ratio
+      - kind: value
+        path: outputs/key_results_rebuilt.json
+        key: oos_pacific.share_total
+        name: pac_early
+      - kind: publication
+        path: paper/grl_paper.pdf
+        section: "3.3"
+  - name: detrending
+    question: >-
+      Are the predictors detrended before the regression, so the trends
+      aren't counted twice?
+    notes: >-
+      Asked by the collaborator in the 2026-10-07 session. The agent's
+      answer (effectively yes: the linear time term is equivalent to
+      detrending, and seven detrending methods give the same conclusions)
+      is a one-off check recorded only in docs/notes.md, section 5. No
+      pipeline stage produces it, so it can't be cited as evidence yet.

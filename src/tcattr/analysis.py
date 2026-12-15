@@ -47,6 +47,9 @@ def key_results(source="rebuilt", y0=1980, nboot=0):
     if "satl60_ASO" in sst:
         dec_data["satl60"] = m.period(m.build(sst, tc, ref="satl60"), y0)
     r["decomposition"] = {k: m.decompose(v) for k, v in dec_data.items()}
+    # The same components as shares of the observed trend (for citing in answers)
+    r["decomposition_share"] = {k: {c: x[c] / x["obs"] for c in (*m.DECOMP_KEYS, "atl")}
+                                for k, x in r["decomposition"].items()}
     r["alt_betas"] = {k: m.alt_betas(v) for k, v in dec_data.items()}
 
     # Out of sample (fit 1950-79): how much of the predicted 1980-2025 trend is Pacific

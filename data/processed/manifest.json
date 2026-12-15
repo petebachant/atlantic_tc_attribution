@@ -5,7 +5,7 @@
   },
   "roni": {
     "url": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt",
-    "sha256": "24d79a53c8c30aaf32200c08447291655fc1d693f11165793ba6d3aa378d98ff"
+    "sha256": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
   },
   "ersst5": {
     "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc",
@@ -14,7 +14,7 @@
   },
   "hadisst": {
     "url": "https://www.metoffice.gov.uk/hadobs/hadisst/data/HadISST_sst.nc.gz",
-    "sha256": "d85bbb4401c4e352b56af2334f836d6d866fae4ace8b3e41866f507d55a45fce"
+    "sha256": "8d57b740e25cbe2dc6e576b1defb0c3f96625e65542988ea36f46d0c2cc536b8"
   },
   "cobe2": {
     "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/COBE2/sst.mon.mean.nc",
