@@ -1,7 +1,8 @@
 schema: '2.0'
 stages:
   fetch-data:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr fetch"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      fetch"
     deps:
     - path: .python-version
       hash: md5
@@ -66,8 +67,8 @@ stages:
       md5: 59fe8ba95da8835cdd6ae03444978b05
       size: 852
   report@rebuilt:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
-      --source rebuilt"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      report --source rebuilt"
     deps:
     - path: .python-version
       hash: md5
@@ -136,8 +137,8 @@ stages:
       md5: 5c1715656754f6574255aca0180deb54
       size: 3544
   report@hadisst:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
-      --source hadisst"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      report --source hadisst"
     deps:
     - path: .python-version
       hash: md5
@@ -206,8 +207,8 @@ stages:
       md5: 0a59780bbb69b28325b4815f00b299de
       size: 3555
   report@cobe:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
-      --source cobe"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      report --source cobe"
     deps:
     - path: .python-version
       hash: md5
@@ -276,8 +277,8 @@ stages:
       md5: 4acea53e4f041a8ad5826b62a2a5f469
       size: 3542
   report-legacy:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr report
-      --source legacy"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      report --source legacy"
     deps:
     - path: .python-version
       hash: md5
@@ -327,8 +328,8 @@ stages:
       md5: 2412bc0499c9cc990f3bd5122e5f3ea0
       size: 2902
   oos@rebuilt:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
-      --source rebuilt"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      oos --source rebuilt"
     deps:
     - path: .python-version
       hash: md5
@@ -393,8 +394,8 @@ stages:
       md5: b6e0936be30644429a38c4e9dc12c0d1
       size: 2260
   oos@hadisst:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
-      --source hadisst"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      oos --source hadisst"
     deps:
     - path: .python-version
       hash: md5
@@ -459,8 +460,8 @@ stages:
       md5: b61509e7f9e450bd14db71be553da2c1
       size: 2260
   oos@cobe:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr oos
-      --source cobe"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      oos --source cobe"
     deps:
     - path: .python-version
       hash: md5
@@ -525,8 +526,8 @@ stages:
       md5: cfe605961a58cb326f22a9807fb33b22
       size: 2256
   indices@rebuilt:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
-      --source rebuilt"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      indices --source rebuilt"
     deps:
     - path: .python-version
       hash: md5
@@ -591,8 +592,8 @@ stages:
       md5: e4dd5688f4b5bcb003ed09674dedb454
       size: 2557
   indices@hadisst:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
-      --source hadisst"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      indices --source hadisst"
     deps:
     - path: .python-version
       hash: md5
@@ -657,8 +658,8 @@ stages:
       md5: ebab566116801427217d0fc8a1818f8d
       size: 2553
   indices@cobe:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr indices
-      --source cobe"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      indices --source cobe"
     deps:
     - path: .python-version
       hash: md5
@@ -723,8 +724,8 @@ stages:
       md5: 13b8700017be3e2e6e9f738f3e1d0a7c
       size: 2550
   figure:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr figure
-      --source rebuilt"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      figure --source rebuilt"
     deps:
     - path: .python-version
       hash: md5
@@ -785,7 +786,8 @@ stages:
       md5: f17cfae0cd8db1764e64e119aa721814
       size: 159966
   paper-figure:
-    cmd: bash --noprofile --norc -c "cp outputs/fig_attribution_rebuilt.png paper/figures/fig1_attribution.png"
+    cmd: bash --noprofile --norc -c "cp outputs/fig_attribution_rebuilt.png 
+      paper/figures/fig1_attribution.png"
     deps:
     - path: outputs/fig_attribution_rebuilt.png
       hash: md5
@@ -829,8 +831,8 @@ stages:
       md5: 17b6699cbbfc5dccb76cb286383d1a23
       size: 474914
   deck:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr deck
-      --source rebuilt"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      deck --source rebuilt"
     deps:
     - path: .python-version
       hash: md5
@@ -900,11 +902,11 @@ stages:
     outs:
     - path: outputs/Atlantic_TC_attribution_AGU_rebuilt.pptx
       hash: md5
-      md5: db914f1b15eb123b114d0ec5ffb34e08
-      size: 131525
+      md5: 29245d5b9ed8930c678d33113028b95c
+      size: 131518
   forced:
-    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr forced
-      --model CanESM5"
+    cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
+      forced --model CanESM5"
     deps:
     - path: .python-version
       hash: md5
