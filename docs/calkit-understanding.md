@@ -82,10 +82,9 @@ Stage fetch-data (shell-command)
   Inputs: src/tcattr/fetch.py, hurdat.py, ersst.py, ...
 ```
 
-Four gaps remain for a repo an agent wrote:
+Three gaps remain for a repo an agent wrote:
 
 - **The chain ends at a stage, not a source.** `fetch-data` downloads from five URLs but declares none of them, so the trace stops at `tcattr fetch`. Every chain should end at an import (a URL or DOI, with when it was fetched and its checksum) or at something a named human or agent created. Here, the HURDAT2, RONI and HadISST files can be declared as imported datasets that a processing stage reads. ERSST and COBE are OPeNDAP subsets, so their download stage should record the URL and the subset.
-- **Below the stage.** One command runs 135 lines of `analysis.py` over 192 lines of `model.py` and writes about 100 numbers. A reviewer wants to know which function and line produced *this* value. Each JSON key could carry a pointer to the code that set it, and the trace would show that excerpt.
 - **Above the file.** `\ckvalue` makes the edge from a sentence to a value, but only if someone writes it. A detector could match typed numbers against every JSON value in `outputs/` and flag the ambiguous ones. 0.140 appears in three outputs, but its range appears in only one.
 - **Forward, not just back.** The same graph can answer "what does this change affect?" The fresh download moved ERSST by up to 0.0002 K. That changed one coefficient in its third decimal and no number in the paper. An impact view would say so without anyone diffing outputs by hand.
 
@@ -155,7 +154,7 @@ In the author's own project, the fix is an edit to the paper. Published as a rep
 | # | Feature | Builds on | What this repo showed |
 | --- | --- | --- | --- |
 | 1 | **Typed-number detector for documents.** Find numbers in `.tex` and `.md` that match a pipeline output, suggest a `\ckvalue` for each, and report the ones that match nothing | `check-reproducibility` skill, `\ckvalue` | The paper and its Markdown mirror type every number. One range matches the out-of-sample output and not the key-results output for the same quantity. |
-| 2 | **Trace to the source.** From any figure, number or answer, walk every stage back to imports and to what a human or agent created, with the code lines behind each value | `calkit show provenance` (on a branch), stage run records, `imported_from` | The trace reaches `tcattr fetch` and stops, because the download stage declares none of its five URLs. The hop from stage to function is missing too. |
+| 2 | **Trace to the source.** From any figure, number or answer, walk every stage back to imports and to what a human or agent created | `calkit show provenance` (on a branch), stage run records, `imported_from` | The trace reaches `tcattr fetch` and stops, because the download stage declares none of its five URLs. |
 | 3 | **Agent writes questions as it works.** When a human asks something in a session, the agent records a question. It promotes one-off checks to stages so the answer has evidence. | `questions`, `calkit check questions` | The collaborator's questions and suggestions steered the work: AMO-style indices, whether the predictors are detrended, whether HadISST is more La Niña-like. Only the paper's 3 headline questions could be backed by pipeline evidence. |
 | 4 | **Results-first outputs.** Nudge stages to emit JSON with every derived number, including ratios and per-decade units, not just formatted Markdown | `value` and `result` evidence | Answers can't do arithmetic. The Atlantic net share and the out-of-sample ratios had to be added to the code before they could be cited. |
 | 5 | **Decisions inside questions.** A field for why the approach beat the alternatives, with the alternatives run as stages and cited as evidence | `approach`, value evidence, `iterate_over` | The detrending comparison and five data decisions are explained only in notes and `CLAUDE.md` |
@@ -169,6 +168,7 @@ Positions taken:
 
 - **Data needn't be refetched routinely.** Calkit records when the fetch stage ran. Anyone can force a rerun, and everything downstream updates.
 - **Every chain ends at a source.** That's either an import or something a named human or agent created, reached through as many stages as it takes, and the trace should be easy to inspect.
+- **Provenance stops at the stage.** The trace reaches a stage's command, environment and inputs, and the reader follows the code from there; here one command writes about 100 numbers. Later, the DAG could be split into sub-script or notebook chunks, e.g., a node per notebook cell, so a value traces to the chunk that set it without instrumenting the code.
 - **Decisions belong in the pipeline and the questions, not a separate registry.** ASTRA puts decisions at the centre. Here, every option tried runs in the pipeline, and each question says why its approach was chosen over the alternatives, citing their results, including robustness checks across statistical tests, as evidence.
 - **The paper and the questions share wording as well as numbers.** A `questions-to-latex` stage renders each question's text, hypothesis, approach, answer and notes into a command the paper quotes, e.g., `\questions[pacific-share.answer]`. Neither has to copy the other. Value injection with provenance already works in LaTeX. Injecting questions and answers the same way into LaTeX, Quarto, Markdown and MyST (and later Google Docs and Office) was built on a branch and may come back, but isn't needed yet.
 - **Validation sets confidence, not visibility.** An unvalidated answer still appears in the summary, but should be read like an unreviewed paper.
@@ -177,6 +177,5 @@ Positions taken:
 Still open:
 
 - **Where do dead ends live?** There are two homes. One is history: an approach was tried in the pipeline, failed, and was dropped or frozen, which Git and the stage run records show. The other is the current state, kept as evidence that the chosen approach is robust. One possible rule: an alternative that bears on an answer stays in the pipeline as evidence, and one that was simply wrong (a bug, a bad mask) lives in history.
-- **How fine should provenance go?** Stage-level tracing stops at "`tcattr report` wrote this file", and here one function computes about 100 numbers. Is per-key provenance worth instrumenting Python for, or is a link from each JSON key to its line of code enough?
 - **What happens to the rest of a session?** Decisions go into questions, and dead ends into history or evidence. That still leaves the back-and-forth: the transcript here runs to 646 lines. Should Calkit store a summary and link to the rest?
 - **How should a download stage declare its sources?** Plain files can be imported datasets. An OPeNDAP subset like ERSST's has no single file to import, so the stage itself needs a way to name its URL and subset.
