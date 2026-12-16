@@ -131,6 +131,33 @@ All of these views can be generated from what a Calkit project already records, 
 
 The robustness matrix matters most for this project. Its central claim is "30–31% for all 8 indices". That is a statement about a whole grid of runs, and today the only way to check it is to open three Markdown tables.
 
+## Compression: making the compendium predictable
+
+A reader understands a repo to the extent they can predict it. In Shannon's terms, every file, number or claim the project's own structure can't account for costs the reader bits, because they have to open it to learn what it is. Agents make this worse: they write a lot, quickly, so volume grows faster than information. Calkit already knows enough about a project to measure that cost and shrink it.
+
+Six principles follow:
+
+1. **Derived things carry no information.** Given the sources, code and environments, every pipeline output is determined. The incompressible core is the sources, the code, the environments and the decisions, and views should show that core first.
+2. **Convention is the codebook.** A shared schema and layout lets a person or an agent know where to look without reading. Bits go only to deviations from it.
+3. **Surprise should be flagged, not found.** A file the project can't account for should be listed for the reader, not discovered by them.
+4. **Redundancy only helps when it's checked.** A typed copy of a result drifts: `CLAUDE.md` gives key results on the legacy data, and `paper/grl_draft.md` retypes every number. A copy earns its place only when something compares it with its source, the way a parity bit does; tests that pin key numbers and `calkit check questions` are such checks. Otherwise, reference the source.
+5. **The most-asked information gets the shortest path,** as in a prefix code: questions and answers on one screen, then rationales and robustness, then the DAG, then the code.
+6. **Changes should be predictable too.** When an output changes, the DAG should say which input or code change caused it, and a change it can't explain should be flagged, like the upstream RONI revision that surfaced on the first run.
+
+This repo, measured: of 96 files in Git, 44 are pipeline inputs (code and config), 16 are pipeline outputs, 4 are declared datasets and 10 are project machinery (`calkit.yaml`, locks and the like). The other 22 are unexplained: nothing in the project says what they are.
+
+| Unexplained files | Count | What would explain them |
+| --- | --- | --- |
+| Orientation: `README.md`, `LICENSE`, `CITATION.cff`, `CLAUDE.md`, `REPRODUCTION.md`, the design note, `.gitattributes` | 7 | Declared as documentation, with a role each |
+| First pass, superseded: five scripts in `code/`, `build_deck.js`, the AGU deck, the write-up and its figure | 9 | A lifecycle label and `superseded_by` pointing at the pipeline |
+| Narrative: `docs/notes.md`, a session transcript | 2 | Optional history (see Positions), labeled as such |
+| Tests: `tests/test_key_results.py`, `tests/test_forced.py` | 2 | A test stage, which would make them checks on the outputs |
+| Orphans: `outputs/cmip6_damip_availability.md` (an output no stage makes), `paper/grl_draft.md` (a typed mirror of the paper) | 2 | A stage, or deletion |
+
+Numbers compress the same way. Before the conversion, the paper typed 333 numbers, and a search matched only 50 of them to an output. Now every result is a `\ckvalue`, and three approximate values ("\~30%" and "about 30%") are the only typed numbers left.
+
+That suggests a coverage-style report, like test coverage: the share of tracked files with a declared role, and the share of numbers in documents with a referenced origin. It would list the unexplained remainder, so the target is 100% and the gap is a to-do list.
+
 ## What to build
 
 The first three items turn existing Calkit pieces into a reviewer's path from claim to data. The rest make that path easier to walk.
@@ -161,6 +188,7 @@ In the author's own project, the fix is an edit to the paper. Published as a rep
 | 6 | **Finer invalidation for uv projects.** Hash the imported modules a stage uses, not the whole package | Env locks | Every `main` stage depends on the whole `src/tcattr` folder, so one edit reruns all 14 of them, and the per-module inputs had to be read off the imports by hand. Bytecode written during a run also made every stage look stale; a Calkit branch now fixes that. |
 | 7 | **Lifecycle labels.** `status` and `superseded_by` on stages, datasets and paths, so views can hide dead branches | Datasets and `misc` provenance | Three generations of code and a paused CMIP6 branch sit side by side, explained only in `CLAUDE.md` |
 | 8 | **An orientation file, not a status copy.** `CLAUDE.md` says how to understand the project and where its status lives: `calkit status`, the questions, `calkit show provenance`. It doesn't restate results. | `calkit status`, `calkit list questions` | `CLAUDE.md` is 14.7 KB written by hand, and its key results are for a different dataset than the paper's |
+| 9 | **Coverage report.** The share of tracked files with a declared role (input, output, dataset, documentation, superseded, test) and of document numbers with a referenced origin, listing the rest | Pipeline, datasets, row 1's detector, row 7's labels | 22 of 96 tracked files have no declared role, including an output no stage makes and a typed mirror of the paper |
 
 ## Positions and open questions
 
