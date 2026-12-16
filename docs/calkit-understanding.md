@@ -20,7 +20,7 @@ The five ideas worth building, in priority order:
 2. **Provenance all the way to the source:** from any figure, number or answer, the trace walks every stage back to an import or to something a human or agent created. An import is a URL or DOI, with when it was fetched.
 3. **Questions as the front door, with decisions inside them:** each answer says how it was found, why that approach beat the alternatives, and the evidence, which includes the alternatives run in the pipeline as robustness checks. Answers nobody has validated still show, with lower confidence.
 4. **Lifecycle labels:** each file is marked as current, superseded, exploratory or frozen, and views hide the dead branches by default.
-5. **Agent sessions linked to the DAG:** each stage and commit points to the conversation that produced it.
+5. **Agent sessions, optionally linked to the DAG:** a stage or commit can point to the conversation that produced it, when the project keeps one.
 
 ## The case study
 
@@ -126,7 +126,7 @@ All of these views can be generated from what a Calkit project already records, 
 | Decisions per question | For one question: the approach chosen, why, and each alternative with its result. Example: the linear time term against six other detrending methods, all giving the same conclusions | The question's `approach`, plus a field for why it beat the alternatives; the alternatives run as stages (often `iterate_over`) and cited as evidence | Why is it done this way? |
 | Lifecycle map | The repo tree, coloured current / superseded / exploratory / frozen; `code/` and the first-pass deck greyed out, the CMIP6 branch marked paused | A `status` field on stages, datasets and paths, plus a `superseded_by` link | What can I ignore? |
 | Results diff | How each headline number changed between two commits, e.g. before and after the peer-review revision (`72eaae1` → `41ed869`) | `dvc.lock` and JSON results at both commits | What did the revision change? |
-| Session timeline | Commits, agent sessions and the human questions that started each piece of work, on one time axis | Commits plus session transcripts, linked by `with_ai` and time | Who decided what, and when? |
+| Session timeline | Commits, agent sessions and the human questions that started each piece of work, on one time axis | Commits plus session transcripts, linked by `with_ai` and time, where the project keeps transcripts | Who decided what, and when? |
 | Definitions | RSST, RN34, MDR and the other regions, each shown with the code constant that defines it and a map of the boxes | `config.REGIONS`, with symbols in the paper linked to those constants | What exactly is "MDR − S. Atl. 0–60S"? |
 
 The robustness matrix matters most for this project. Its central claim is "30–31% for all 8 indices". That is a statement about a whole grid of runs, and today the only way to check it is to open three Markdown tables.
@@ -169,6 +169,7 @@ Positions taken:
 - **Data needn't be refetched routinely.** Calkit records when the fetch stage ran. Anyone can force a rerun, and everything downstream updates.
 - **Every chain ends at a source.** That's either an import or something a named human or agent created, reached through as many stages as it takes, and the trace should be easy to inspect.
 - **Provenance stops at the stage.** The trace reaches a stage's command, environment and inputs, and the reader follows the code from there; here one command writes about 100 numbers. Later, the DAG could be split into sub-script or notebook chunks, e.g., a node per notebook cell, so a value traces to the chunk that set it without instrumenting the code.
+- **Agent sessions are optional.** A project may keep its transcripts, but doesn't have to. A session is like the thoughts in someone's head, or code run and never saved because it produced nothing of value. What did produce value is already recorded as questions, rationales, stages and outputs. Where transcripts are kept, stages and commits can link to them.
 - **Decisions belong in the pipeline and the questions, not a separate registry.** ASTRA puts decisions at the centre. Here, every option tried runs in the pipeline, and each question says why its approach was chosen over the alternatives, citing their results, including robustness checks across statistical tests, as evidence.
 - **The paper and the questions share wording as well as numbers.** A `questions-to-latex` stage renders each question's text, hypothesis, approach, answer and notes into a command the paper quotes, e.g., `\questions[pacific-share.answer]`. Neither has to copy the other. Value injection with provenance already works in LaTeX. Injecting questions and answers the same way into LaTeX, Quarto, Markdown and MyST (and later Google Docs and Office) was built on a branch and may come back, but isn't needed yet.
 - **Validation sets confidence, not visibility.** An unvalidated answer still appears in the summary, but should be read like an unreviewed paper.
@@ -177,5 +178,4 @@ Positions taken:
 Still open:
 
 - **Where do dead ends live?** There are two homes. One is history: an approach was tried in the pipeline, failed, and was dropped or frozen, which Git and the stage run records show. The other is the current state, kept as evidence that the chosen approach is robust. One possible rule: an alternative that bears on an answer stays in the pipeline as evidence, and one that was simply wrong (a bug, a bad mask) lives in history.
-- **What happens to the rest of a session?** Decisions go into questions, and dead ends into history or evidence. That still leaves the back-and-forth: the transcript here runs to 646 lines. Should Calkit store a summary and link to the rest?
 - **How should a download stage declare its sources?** Plain files can be imported datasets. An OPeNDAP subset like ERSST's has no single file to import, so the stage itself needs a way to name its URL and subset.
