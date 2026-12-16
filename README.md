@@ -1,6 +1,6 @@
 # Atlantic hurricane trend attribution (`tcattr`)
 
-> **This is a reproduction, not the original.** It is a fork of Adam H. Sobel's [atlantic_tc_attribution](https://github.com/ahs129/atlantic_tc_attribution), converted to a [Calkit](https://calkit.org) project by Pete Bachant, and is not affiliated with or endorsed by the author. See [REPRODUCTION.md](REPRODUCTION.md) for what was changed and found.
+> **This is a reproduction, not the original.** It is a fork of Adam H. Sobel's [atlantic_tc_attribution](https://github.com/ahs129/atlantic_tc_attribution), modified by Pete Bachant as a [Calkit](https://calkit.org) project to explore ways to make agent-created science easier to understand, verify, and validate. It is not affiliated with or endorsed by the author. See [REPRODUCTION.md](REPRODUCTION.md) for what was changed and found.
 
 Code and data for the preprint *Relative Atlantic Warming and a La Niña-Like Pacific Trend in the Post-1980 Increase in North Atlantic Hurricane Activity: A Statistical Decomposition* (A. H. Sobel). The manuscript is in [`paper/`](paper/).
 

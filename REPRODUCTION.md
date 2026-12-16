@@ -1,6 +1,6 @@
 # About this reproduction
 
-This repository is a fork of Adam H. Sobel's [atlantic_tc_attribution](https://github.com/ahs129/atlantic_tc_attribution) (doi:[10.5281/zenodo.24759806](https://doi.org/10.5281/zenodo.24759806)), converted to a [Calkit](https://calkit.org) project by Pete Bachant. It is not affiliated with or endorsed by the original author. The analysis, data, and paper are his; the `main` branch matches his repository, and the changes made here are on the `calkit` branch.
+This repository is a fork of Adam H. Sobel's [atlantic_tc_attribution](https://github.com/ahs129/atlantic_tc_attribution) (doi:[10.5281/zenodo.24759806](https://doi.org/10.5281/zenodo.24759806)), converted to a [Calkit](https://calkit.org) project by Pete Bachant. The original analysis was built largely by an AI agent (see the paper's Use of AI Tools section), and this fork modifies it to explore ways to make agent-created science easier to understand, verify, and validate. It is not affiliated with or endorsed by the original author. The analysis, data, and paper are his; the `main` branch matches his repository, and the changes made here are on the `calkit` branch.
 
 ## What was changed
 - `calkit.yaml` defines the environments and a pipeline that runs every step, from the data downloads to the paper PDF, so `calkit run` rebuilds whatever is out of date.

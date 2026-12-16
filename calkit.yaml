@@ -5,10 +5,11 @@ title: >-
   Pacific Trend in the Post-1980 Increase in North Atlantic Hurricane
   Activity"
 description: >-
-  A reproduction of Adam H. Sobel's analysis and preprint
+  A reproduction and modification of Adam H. Sobel's analysis and preprint
   (https://github.com/ahs129/atlantic_tc_attribution,
-  doi:10.5281/zenodo.24759806), converted to a Calkit project by Pete
-  Bachant to show how a paper's numbers trace back to its pipeline. Not
+  doi:10.5281/zenodo.24759806), which was built largely by an AI agent. Pete
+  Bachant converted it to a Calkit project to explore ways to make
+  agent-created science easier to understand, verify, and validate. Not
   affiliated with or endorsed by the original author. The original code,
   data, and text are his (MIT license); the changes made here are in the
   calkit branch history and REPRODUCTION.md.
