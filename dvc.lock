@@ -867,7 +867,7 @@ stages:
       size: 3951
     - path: paper/_calkit/values.tex
       hash: md5
-      md5: dbaf5002b518448d2d6a998ce49593ad
+      md5: 3a66f48b8f35dcffcf13d75f6e8d6cbd
       size: 24953
     - path: paper/agujournal2019.cls
       hash: md5
@@ -879,8 +879,8 @@ stages:
       size: 20181
     - path: paper/grl_paper.tex
       hash: md5
-      md5: a5000e9a7285f749970f160891400bc9
-      size: 49460
+      md5: 1cd89d2d030fe36d534d39a92476f26d
+      size: 48999
     - path: paper/references.bib
       hash: md5
       md5: 0d4667f3c83413d9ea232eb613c12a32
@@ -892,8 +892,8 @@ stages:
     outs:
     - path: paper/grl_paper.pdf
       hash: md5
-      md5: c12ef5446ebea4bd3f06dc6e5b3cf3e0
-      size: 474899
+      md5: 0bbb25ba02b8a0df79c1dc40a7515c0f
+      size: 474989
   deck:
     cmd: calkit xenv -n main --no-check -- bash --noprofile --norc -c "tcattr 
       deck --source rebuilt"

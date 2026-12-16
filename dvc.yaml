@@ -249,8 +249,8 @@ stages:
       - outputs/key_results_hadisst.json
       - outputs/key_results_cobe.json
       - outputs/atlantic_index_variants_hadisst.json
-      - outputs/atlantic_index_variants_cobe.json
       - outputs/out_of_sample_cobe.json
+      - outputs/atlantic_index_variants_cobe.json
       - outputs/out_of_sample_hadisst.json
       - paper/calkit.sty
       - paper/_calkit/values.tex

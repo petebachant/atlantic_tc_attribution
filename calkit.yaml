@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=https://docs.calkit.org/schemas/calkit.json
 name: atlantic-tc-attribution
 title: >-
-  Relative Atlantic warming and a La Niña-like Pacific trend in the post-1980
-  increase in North Atlantic hurricane activity
+  Reproducing Sobel (2026), "Relative Atlantic Warming and a La Niña-Like
+  Pacific Trend in the Post-1980 Increase in North Atlantic Hurricane
+  Activity"
 description: >-
-  Statistical decomposition of the 1980-2025 trend in North Atlantic ACE into
-  contributions from relative MDR SST (RSST) and relative Niño-3.4 SST (RN34).
-  Built largely by an AI agent (Claude); see the paper's Use of AI Tools
-  section and docs/notes.md.
+  A reproduction of Adam H. Sobel's analysis and preprint
+  (https://github.com/ahs129/atlantic_tc_attribution,
+  doi:10.5281/zenodo.24759806), converted to a Calkit project by Pete
+  Bachant to show how a paper's numbers trace back to its pipeline. Not
+  affiliated with or endorsed by the original author. The original code,
+  data, and text are his (MIT license); the changes made here are in the
+  calkit branch history and REPRODUCTION.md.
 
 environments:
   main:

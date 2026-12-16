@@ -1,5 +1,7 @@
 # Atlantic hurricane trend attribution (`tcattr`)
 
+> **This is a reproduction, not the original.** It is a fork of Adam H. Sobel's [atlantic_tc_attribution](https://github.com/ahs129/atlantic_tc_attribution), converted to a [Calkit](https://calkit.org) project by Pete Bachant, and is not affiliated with or endorsed by the author. See [REPRODUCTION.md](REPRODUCTION.md) for what was changed and found.
+
 Code and data for the preprint *Relative Atlantic Warming and a La Niña-Like Pacific Trend in the Post-1980 Increase in North Atlantic Hurricane Activity: A Statistical Decomposition* (A. H. Sobel). The manuscript is in [`paper/`](paper/).
 
 The analysis splits the 1980–2025 upward trend in North Atlantic accumulated cyclone energy (ACE) between two predictors:
