@@ -67,7 +67,7 @@ The agent was careful. It wrote tests, kept notes and checked its references. Th
 
 After the conversion, Figure 1 traces back through three declared stages to the data download. As first converted, a number in the results section stopped at the first hop, because someone typed it. Now each result is a `\ckvalue`, so it traces the same way.
 
-`calkit show provenance`, in progress on a branch, walks the whole chain. For the paper PDF it lists each stage upstream, with its command, environment, last run and inputs (abridged):
+`calkit describe file --all`, in progress on a branch, walks the whole chain. For the paper PDF it lists each stage upstream, with its command, environment, last run and inputs (abridged):
 
 ```text
 Stage paper (latex)
@@ -164,7 +164,7 @@ The first three items turn existing Calkit pieces into a reviewer's path from cl
 
 - [#2407](https://github.com/calkit/calkit/pull/2407) (merged) fixes the two bugs the conversion hit: stages looking stale from bytecode written into the package source (row 6), and a status check naming itself as the running DVC process.
 - [#2408](https://github.com/calkit/calkit/pull/2408) (open) adds a `rationale` field to questions (row 5), and agent guidance for rows 3, 4 and 8. [#2485](https://github.com/calkit/calkit/pull/2485) (open), split out of it, adds `%` and `+` formats to `\ckvalue`, since most of this paper's numbers are shares or signed trends.
-- Existing, both open: [#2351](https://github.com/calkit/calkit/pull/2351) checks that every value in a document has a defined origin, and walks through fixing those that don’t (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) is `show provenance` (row 2).
+- Existing, both open: [#2351](https://github.com/calkit/calkit/pull/2351) checks that every value in a document has a defined origin, and walks through fixing those that don’t (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) traces a file or value back to its sources in `calkit describe file` (row 2).
 
 The hurricane paper now uses them. Its results are `\ckvalue` citations of pipeline outputs, and the detrending and Atlantic-index decisions are questions with rationales citing a new robustness stage.
 
@@ -179,13 +179,13 @@ In the author's own project, the fix is an edit to the paper. Published as a rep
 | # | Feature | Builds on | What this repo showed |
 | --- | --- | --- | --- |
 | 1 | **Typed-number detector for documents.** Find numbers in `.tex` and `.md` that match a pipeline output, suggest a `\ckvalue` for each, and report the ones that match nothing | `check-reproducibility` skill, `\ckvalue` | Before the conversion, the paper typed every number; its Markdown mirror still does. One range matches the out-of-sample output and not the key-results output for the same quantity. |
-| 2 | **Trace to the source.** From any figure, number or answer, walk every stage back to imports and to what a human or agent created | `calkit show provenance` (on a branch), stage run records, `imported_from` | The trace reaches `tcattr fetch` and stops, because the download stage declares none of its five URLs. |
+| 2 | **Trace to the source.** From any figure, number or answer, walk every stage back to imports and to what a human or agent created | `calkit describe file` (on a branch), stage run records, `imported_from` | The trace reaches `tcattr fetch` and stops, because the download stage declares none of its five URLs. |
 | 3 | **Agent writes questions as it works.** When a human asks something in a session, the agent records a question. It promotes one-off checks to stages so the answer has evidence. | `questions`, `calkit check questions` | The collaborator's questions and suggestions steered the work: AMO-style indices, whether the predictors are detrended, whether HadISST is more La Niña-like. At first, only the paper's 3 headline questions could be backed by pipeline evidence; the detrending answer needed a new stage. |
 | 4 | **Results-first outputs.** Nudge stages to emit JSON with every derived number, including ratios and per-decade units, not just formatted Markdown | `value` and `result` evidence | Answers can't do arithmetic. The Atlantic net share and the out-of-sample ratios had to be added to the code before they could be cited. |
 | 5 | **Decisions inside questions.** A field for why the approach beat the alternatives, with the alternatives run as stages and cited as evidence | `approach`, value evidence, `iterate_over` | The detrending comparison was explained only in notes, until a `rationale` and a stage replaced them. Five data decisions still are, in notes and `CLAUDE.md`. |
 | 6 | **Finer invalidation for uv projects.** Hash the imported modules a stage uses, not the whole package | Env locks | Every `main` stage depends on the whole `src/tcattr` folder, so one edit reruns all 16 of them, and the per-module inputs had to be read off the imports by hand. Bytecode written during a run also made every stage look stale; [#2407](https://github.com/calkit/calkit/pull/2407) fixes that. |
 | 7 | **Lifecycle labels.** `status` and `superseded_by` on stages, datasets and paths, so views can hide dead branches | Datasets and `misc` provenance | Three generations of code and a paused CMIP6 branch sit side by side, explained only in `CLAUDE.md` |
-| 8 | **An orientation file, not a status copy.** `CLAUDE.md` says how to understand the project and where its status lives: `calkit status`, the questions, `calkit show provenance`. It doesn't restate results. | `calkit status`, `calkit list questions` | `CLAUDE.md` is 14.7 KB written by hand, and its key results are for a different dataset than the paper's |
+| 8 | **An orientation file, not a status copy.** `CLAUDE.md` says how to understand the project and where its status lives: `calkit status`, the questions, `calkit describe file`. It doesn't restate results. | `calkit status`, `calkit list questions` | `CLAUDE.md` is 14.7 KB written by hand, and its key results are for a different dataset than the paper's |
 | 9 | **Coverage report.** The share of tracked files with a declared role (input, output, dataset, documentation, superseded, test) and of document numbers with a referenced origin, listing the rest | Pipeline, datasets, row 1's detector, row 7's labels | 22 of 96 tracked files have no declared role, including an output no stage makes and a typed mirror of the paper |
 
 ## Positions and open questions
