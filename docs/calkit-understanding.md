@@ -2,11 +2,11 @@
 
 Pete Bachant, with Claude (Anthropic), December 2026
 
-> A design note on what Calkit could build to make agent-created science easier to understand, verify, and validate, using this reproduction as the case study. It is a snapshot of a working document, so some details describe the project as first converted and have since changed: the `paper-figure` stage is gone (the paper now includes the figure with `\ckfigure`), and there are now five questions, not three. See [REPRODUCTION.md](../REPRODUCTION.md) for the current state.
+> A design note on what Calkit could build to make agent-created science easier to understand, verify, and validate, using this reproduction as the case study. The failures it describes are the original repo's, before the conversion. See [REPRODUCTION.md](../REPRODUCTION.md) for the project's current state.
 
 ## Summary
 
-Converting `atlantic_tc_attribution` to Calkit made it traceable from the NOAA downloads to the preprint PDF in 10 stages. That does not make it understandable yet. The questions a reviewer actually asks are still answered by reading prose the agent wrote:
+Converting `atlantic_tc_attribution` to Calkit made it traceable from the NOAA downloads to the preprint PDF in 11 stages. That does not make it understandable yet. The questions a reviewer actually asks are still answered by reading prose the agent wrote:
 
 - Where does a number in the abstract come from?
 - Why was a given data choice made?
@@ -38,10 +38,10 @@ What the conversion to Calkit involved:
 | Piece | What was added |
 | --- | --- |
 | Environments | `main` (uv, `pyproject.toml`) and `tex` (TeX Live 2025, no Docker) |
-| Pipeline | 10 stages, 16 with iterations: `fetch-data` → `report`, `report-legacy`, `oos`, `indices` (each over 3 SST datasets), `figure` → `paper-figure` → `paper`, `deck`, `forced` |
+| Pipeline | 11 stages, 17 with iterations: `fetch-data` → `report`, `report-legacy`, `oos`, `indices` (each over 3 SST datasets), `robustness`, `figure` → `datasets` → `paper`, `deck`, `forced` |
 | Datasets | `data/legacy` and the CanESM5 table declared as inputs no stage produces, with notes on where they came from |
 | Code change | `report` and `oos` now also write JSON, so results can be cited by key; until now they wrote only Markdown |
-| New edge | The paper's Figure 1 was a manual copy of `outputs/fig_attribution_rebuilt.png`; now a stage makes the copy |
+| New edge | The paper's Figure 1 was a manual copy of `outputs/fig_attribution_rebuilt.png`; now the paper includes that file with `\ckfigure`, which records the edge |
 
 The first full `calkit run`, from the downloads through to the PDF, reproduced the paper. The PDF text is identical across all 9 pages, and every headline number is unchanged. Three things surfaced along the way:
 
@@ -65,14 +65,12 @@ The agent was careful. It wrote tests, kept notes and checked its references. Th
 
 ## Tracing a figure or number back to the data
 
-After the conversion, Figure 1 traces back through four declared stages to the data download. A number in the results section stops at the first hop, because someone typed it.
+After the conversion, Figure 1 traces back through three declared stages to the data download. As first converted, a number in the results section stopped at the first hop, because someone typed it. Now each result is a `\ckvalue`, so it traces the same way.
 
 `calkit show provenance`, in progress on a branch, walks the whole chain. For the paper PDF it lists each stage upstream, with its command, environment, last run and inputs (abridged):
 
 ```text
 Stage paper (latex)
-  Inputs: paper/figures/fig1_attribution.png: from stage paper-figure
-Stage paper-figure (shell-command)
   Inputs: outputs/fig_attribution_rebuilt.png: from stage figure
 Stage figure (shell-command)
   Command: tcattr figure --source rebuilt
@@ -90,10 +88,10 @@ Three gaps remain for a repo an agent wrote:
 
 ## Q&A: questions, answers and evidence
 
-Three of the paper's headline claims are now Calkit questions. Their answers read every number from the pipeline's JSON, and `calkit check questions` reports all 3 backed by current evidence. A fourth question, one the collaborator actually asked, can't be backed yet. Here is one answer as `calkit show question` renders it:
+Three of the paper's headline claims are now Calkit questions, and so are two choices behind them: whether to detrend the predictors, and which Atlantic index to use. The answers read every number from the pipeline's JSON, and `calkit check questions` reports all 5 backed by current evidence. Here is one answer as `calkit show question` renders it:
 
 ```markdown
-**Stages:** fetch-data, report, figure, paper-figure, paper
+**Stages:** fetch-data, report, indices, figure, paper
 
 **Answer:** About 31% with ERSSTv5 (5-95%: 7% to 63%), positive in 98%
 of bootstrap resamples; 24% with HadISST1.1 and 31% with COBE-SST2.
@@ -105,7 +103,7 @@ What the exercise showed:
 
 - **Answers can only cite numbers the pipeline wrote down.** The Atlantic net share (80%) and the out-of-sample ratios (85% / 77%) were computed only inside the Markdown formatting code. Two small code changes added them as JSON keys. An agent building a project should emit derived values as results by default.
 - **Some claims summarise many files.** The paper says "24–31% across three SST datasets" and "30–31% for all 8 indices". The answer can list three values, but it can't say "the range across these" without a summary stage.
-- **The most useful questions are the ones without evidence.** "Are the predictors detrended?" got a careful answer: a 7-method comparison table in `docs/notes.md`. It is recorded as notes, with no answer, until a stage produces that table.
+- **The most useful questions often start without evidence.** "Are the predictors detrended?" got a careful answer: a 7-method comparison table in `docs/notes.md`. With no stage behind it, the question could hold only notes, not an answer. Once the `robustness` stage produced that table, the answer could cite it.
 - **Staleness has to be trustworthy.** Right after a successful run, all 3 answers were reported stale. Python's `__pycache__` files sit inside the `uv` environment's dependency folder. Adding them to `.dvcignore` fixed it, but a reviewer seeing "0/3 current" would have stopped trusting the check.
 
 Ideas for the Q&A interface:
@@ -113,7 +111,7 @@ Ideas for the Q&A interface:
 1. **Answer from questions first, prose second, and label which is which.** A question asked in the hub is matched against the project's questions. A match gets a backed answer with its evidence chain. Without a match, the answer comes from the paper or notes, marked "not backed by the pipeline", with an offer to draft a question for it.
 2. **Mine questions from agent sessions.** The transcripts hold the human's questions verbatim. Calkit could propose each as a question, pre-filled with the files the agent touched while answering.
 3. **Treat validation as confidence, not a gate.** An answer with evidence appears in the summary whether or not anyone has validated it. One nobody has validated, which here is all of them, is shown as lower confidence, like a paper before peer review.
-4. **Keep decisions inside the question.** `approach` says what was done. The question should also say why that approach was chosen over the alternatives, and the alternatives should run in the pipeline and be cited as evidence. The detrending question is the model case: the linear time term was chosen, and six other detrending methods give the same conclusions. That comparison table should be a stage, not a section of the notes.
+4. **Keep decisions inside the question.** `approach` says what was done. The question should also say why that approach was chosen over the alternatives, and the alternatives should run in the pipeline and be cited as evidence. The detrending question is the model case: the linear time term was chosen, and six other detrending methods give the same conclusions. That comparison table is now the `robustness` stage’s output, not a section of the notes.
 5. **Let the paper and the questions cite the same values.** Neither has to derive from the other. The paper reads its numbers with `\ckvalue`, and the answers read the same keys as value evidence, so every number in both has a referenced origin. Wording can be shared the same way, through a questions-to-latex stage the paper quotes from.
 
 ## Other views on the same material
@@ -162,11 +160,11 @@ That suggests a coverage-style report, like test coverage: the share of tracked 
 
 The first three items turn existing Calkit pieces into a reviewer's path from claim to data. The rest make that path easier to walk.
 
-**Built so far** (open pull requests):
+**Built so far**:
 
-- [#2407](https://github.com/calkit/calkit/pull/2407) fixes the two bugs the conversion hit: stages looking stale from bytecode written into the package source (row 6), and a status check naming itself as the running DVC process.
-- [#2408](https://github.com/calkit/calkit/pull/2408) adds a `rationale` field to questions (row 5) and `%` and `+` formats to `\ckvalue`, since most of this paper's numbers are shares or signed trends. It also adds agent guidance for rows 3, 4 and 8.
-- Existing: [#2351](https://github.com/calkit/calkit/pull/2351) is the typed-number detector (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) is `show provenance` (row 2).
+- [#2407](https://github.com/calkit/calkit/pull/2407) (merged) fixes the two bugs the conversion hit: stages looking stale from bytecode written into the package source (row 6), and a status check naming itself as the running DVC process.
+- [#2408](https://github.com/calkit/calkit/pull/2408) (open) adds a `rationale` field to questions (row 5) and `%` and `+` formats to `\ckvalue`, since most of this paper's numbers are shares or signed trends. It also adds agent guidance for rows 3, 4 and 8.
+- Existing, both open: [#2351](https://github.com/calkit/calkit/pull/2351) is the typed-number detector (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) is `show provenance` (row 2).
 
 The hurricane paper now uses them. Its results are `\ckvalue` citations of pipeline outputs, and the detrending and Atlantic-index decisions are questions with rationales citing a new robustness stage.
 
@@ -180,12 +178,12 @@ In the author's own project, the fix is an edit to the paper. Published as a rep
 
 | # | Feature | Builds on | What this repo showed |
 | --- | --- | --- | --- |
-| 1 | **Typed-number detector for documents.** Find numbers in `.tex` and `.md` that match a pipeline output, suggest a `\ckvalue` for each, and report the ones that match nothing | `check-reproducibility` skill, `\ckvalue` | The paper and its Markdown mirror type every number. One range matches the out-of-sample output and not the key-results output for the same quantity. |
+| 1 | **Typed-number detector for documents.** Find numbers in `.tex` and `.md` that match a pipeline output, suggest a `\ckvalue` for each, and report the ones that match nothing | `check-reproducibility` skill, `\ckvalue` | Before the conversion, the paper typed every number; its Markdown mirror still does. One range matches the out-of-sample output and not the key-results output for the same quantity. |
 | 2 | **Trace to the source.** From any figure, number or answer, walk every stage back to imports and to what a human or agent created | `calkit show provenance` (on a branch), stage run records, `imported_from` | The trace reaches `tcattr fetch` and stops, because the download stage declares none of its five URLs. |
-| 3 | **Agent writes questions as it works.** When a human asks something in a session, the agent records a question. It promotes one-off checks to stages so the answer has evidence. | `questions`, `calkit check questions` | The collaborator's questions and suggestions steered the work: AMO-style indices, whether the predictors are detrended, whether HadISST is more La Niña-like. Only the paper's 3 headline questions could be backed by pipeline evidence. |
+| 3 | **Agent writes questions as it works.** When a human asks something in a session, the agent records a question. It promotes one-off checks to stages so the answer has evidence. | `questions`, `calkit check questions` | The collaborator's questions and suggestions steered the work: AMO-style indices, whether the predictors are detrended, whether HadISST is more La Niña-like. At first, only the paper's 3 headline questions could be backed by pipeline evidence; the detrending answer needed a new stage. |
 | 4 | **Results-first outputs.** Nudge stages to emit JSON with every derived number, including ratios and per-decade units, not just formatted Markdown | `value` and `result` evidence | Answers can't do arithmetic. The Atlantic net share and the out-of-sample ratios had to be added to the code before they could be cited. |
-| 5 | **Decisions inside questions.** A field for why the approach beat the alternatives, with the alternatives run as stages and cited as evidence | `approach`, value evidence, `iterate_over` | The detrending comparison and five data decisions are explained only in notes and `CLAUDE.md` |
-| 6 | **Finer invalidation for uv projects.** Hash the imported modules a stage uses, not the whole package | Env locks | Every `main` stage depends on the whole `src/tcattr` folder, so one edit reruns all 14 of them, and the per-module inputs had to be read off the imports by hand. Bytecode written during a run also made every stage look stale; a Calkit branch now fixes that. |
+| 5 | **Decisions inside questions.** A field for why the approach beat the alternatives, with the alternatives run as stages and cited as evidence | `approach`, value evidence, `iterate_over` | The detrending comparison was explained only in notes, until a `rationale` and a stage replaced them. Five data decisions still are, in notes and `CLAUDE.md`. |
+| 6 | **Finer invalidation for uv projects.** Hash the imported modules a stage uses, not the whole package | Env locks | Every `main` stage depends on the whole `src/tcattr` folder, so one edit reruns all 16 of them, and the per-module inputs had to be read off the imports by hand. Bytecode written during a run also made every stage look stale; [#2407](https://github.com/calkit/calkit/pull/2407) fixes that. |
 | 7 | **Lifecycle labels.** `status` and `superseded_by` on stages, datasets and paths, so views can hide dead branches | Datasets and `misc` provenance | Three generations of code and a paused CMIP6 branch sit side by side, explained only in `CLAUDE.md` |
 | 8 | **An orientation file, not a status copy.** `CLAUDE.md` says how to understand the project and where its status lives: `calkit status`, the questions, `calkit show provenance`. It doesn't restate results. | `calkit status`, `calkit list questions` | `CLAUDE.md` is 14.7 KB written by hand, and its key results are for a different dataset than the paper's |
 | 9 | **Coverage report.** The share of tracked files with a declared role (input, output, dataset, documentation, superseded, test) and of document numbers with a referenced origin, listing the rest | Pipeline, datasets, row 1's detector, row 7's labels | 22 of 96 tracked files have no declared role, including an output no stage makes and a typed mirror of the paper |
