@@ -163,8 +163,8 @@ The first three items turn existing Calkit pieces into a reviewer's path from cl
 **Built so far**:
 
 - [#2407](https://github.com/calkit/calkit/pull/2407) (merged) fixes the two bugs the conversion hit: stages looking stale from bytecode written into the package source (row 6), and a status check naming itself as the running DVC process.
-- [#2408](https://github.com/calkit/calkit/pull/2408) (open) adds a `rationale` field to questions (row 5) and `%` and `+` formats to `\ckvalue`, since most of this paper's numbers are shares or signed trends. It also adds agent guidance for rows 3, 4 and 8.
-- Existing, both open: [#2351](https://github.com/calkit/calkit/pull/2351) is the typed-number detector (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) is `show provenance` (row 2).
+- [#2408](https://github.com/calkit/calkit/pull/2408) (open) adds a `rationale` field to questions (row 5), and agent guidance for rows 3, 4 and 8. [#2485](https://github.com/calkit/calkit/pull/2485) (open), split out of it, adds `%` and `+` formats to `\ckvalue`, since most of this paper's numbers are shares or signed trends.
+- Existing, both open: [#2351](https://github.com/calkit/calkit/pull/2351) checks that every value in a document has a defined origin, and walks through fixing those that don’t (row 1), and [#2228](https://github.com/calkit/calkit/pull/2228) is `show provenance` (row 2).
 
 The hurricane paper now uses them. Its results are `\ckvalue` citations of pipeline outputs, and the detrending and Atlantic-index decisions are questions with rationales citing a new robustness stage.
 
